@@ -1,4 +1,4 @@
--- MyAirbnb — dump completo (estrutura + dados + triggers + rotinas + eventos)
+-- MyAirbnb — dump completo (estrutura + dados + triggers + rotinas)
 -- Gerado com: mysqldump --databases myairbnb --routines --triggers --events
 -- Restauro:   mysql -u root -p < myairbnb_dump.sql   (depois correr sql/06_admin.sql para criar os utilizadores)
 -- MySQL dump 10.13  Distrib 8.0.46, for Linux (x86_64)
@@ -57,54 +57,6 @@ LOCK TABLES `bloqueio_disponibilidade` WRITE;
 INSERT INTO `bloqueio_disponibilidade` VALUES (1,9,'2027-01-05','2027-01-20','Manutenção','Pintura interior e revisão da canalização'),(2,12,'2026-12-20','2027-01-05','Uso do proprietário','Férias de Natal do proprietário'),(3,2,'2026-10-02','2026-10-31','Manutenção','Substituição do esquentador'),(4,11,'2026-12-01','2027-02-28','Outro','Obras no condomínio');
 /*!40000 ALTER TABLE `bloqueio_disponibilidade` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_bloqueio_bi` BEFORE INSERT ON `bloqueio_disponibilidade` FOR EACH ROW BEGIN
-  IF EXISTS (SELECT 1 FROM reserva r
-              WHERE r.id_imovel = NEW.id_imovel
-                AND r.estado_reserva = 'Aceite'
-                AND r.data_check_in  <= NEW.data_fim
-                AND r.data_check_out >  NEW.data_inicio) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O bloqueio coincide com uma reserva aceite deste imóvel.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_bloqueio_bu` BEFORE UPDATE ON `bloqueio_disponibilidade` FOR EACH ROW BEGIN
-  IF EXISTS (SELECT 1 FROM reserva r
-              WHERE r.id_imovel = NEW.id_imovel
-                AND r.estado_reserva = 'Aceite'
-                AND r.data_check_in  <= NEW.data_fim
-                AND r.data_check_out >  NEW.data_inicio) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O bloqueio coincide com uma reserva aceite deste imóvel.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `comodidade`
@@ -165,46 +117,6 @@ LOCK TABLES `contrato` WRITE;
 INSERT INTO `contrato` VALUES (1,1,'2025-02-01','2026-02-01',850.00,'Em vigor'),(2,2,'2025-03-01','2025-09-01',650.00,'Terminado'),(3,3,'2025-10-01','2026-10-01',700.00,'Terminado'),(4,4,'2026-01-01','2027-01-01',1300.00,'Em vigor'),(5,5,'2026-06-01','2027-06-01',550.00,'Em vigor'),(6,6,'2025-09-01','2026-03-01',1750.00,'Terminado'),(7,7,'2026-09-15','2027-09-15',800.00,'Em vigor');
 /*!40000 ALTER TABLE `contrato` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_contrato_bi` BEFORE INSERT ON `contrato` FOR EACH ROW BEGIN
-  IF (SELECT estado_reserva FROM reserva WHERE id_reserva = NEW.id_reserva) <> 'Aceite' THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Só é possível criar contrato a partir de uma reserva aceite.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_contrato_bu` BEFORE UPDATE ON `contrato` FOR EACH ROW BEGIN
-  IF NEW.id_reserva <> OLD.id_reserva THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'A reserva de origem de um contrato não pode ser alterada.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `contrato_inquilino`
@@ -234,51 +146,6 @@ LOCK TABLES `contrato_inquilino` WRITE;
 INSERT INTO `contrato_inquilino` VALUES (1,1,'Titular'),(2,2,'Titular'),(3,3,'Titular'),(4,4,'Titular'),(4,5,'Ocupante'),(5,6,'Titular'),(6,7,'Titular'),(7,3,'Ocupante'),(7,8,'Titular');
 /*!40000 ALTER TABLE `contrato_inquilino` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_coinq_bi` BEFORE INSERT ON `contrato_inquilino` FOR EACH ROW BEGIN
-  IF NEW.papel = 'Titular' AND EXISTS (
-       SELECT 1 FROM contrato_inquilino
-        WHERE id_contrato = NEW.id_contrato AND papel = 'Titular') THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O contrato já tem um titular.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_coinq_bu` BEFORE UPDATE ON `contrato_inquilino` FOR EACH ROW BEGIN
-  IF NEW.papel = 'Titular' AND EXISTS (
-       SELECT 1 FROM contrato_inquilino
-        WHERE id_contrato = NEW.id_contrato AND papel = 'Titular'
-          AND id_inquilino <> OLD.id_inquilino) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O contrato já tem um titular.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `historico_preco`
@@ -457,7 +324,12 @@ UNLOCK TABLES;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_imputacao_bi` BEFORE INSERT ON `imputacao_pagamento` FOR EACH ROW BEGIN
-  CALL sp_validar_imputacao(NEW.id_pagamento, NEW.id_obrigacao, NEW.valor_imputado, NULL, NULL);
+  IF (SELECT COALESCE(SUM(valor_imputado), 0) FROM imputacao_pagamento
+       WHERE id_pagamento = NEW.id_pagamento) + NEW.valor_imputado
+     > (SELECT valor FROM pagamento WHERE id_pagamento = NEW.id_pagamento) THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'O total imputado excede o valor do pagamento.';
+  END IF;
 END */;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -474,8 +346,13 @@ DELIMITER ;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_imputacao_bu` BEFORE UPDATE ON `imputacao_pagamento` FOR EACH ROW BEGIN
-  CALL sp_validar_imputacao(NEW.id_pagamento, NEW.id_obrigacao, NEW.valor_imputado,
-                            OLD.id_pagamento, OLD.id_obrigacao);
+  IF (SELECT COALESCE(SUM(valor_imputado), 0) FROM imputacao_pagamento
+       WHERE id_pagamento = NEW.id_pagamento
+         AND id_obrigacao <> OLD.id_obrigacao) + NEW.valor_imputado
+     > (SELECT valor FROM pagamento WHERE id_pagamento = NEW.id_pagamento) THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'O total imputado excede o valor do pagamento.';
+  END IF;
 END */;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -575,35 +452,9 @@ CREATE TABLE `pagamento` (
 
 LOCK TABLES `pagamento` WRITE;
 /*!40000 ALTER TABLE `pagamento` DISABLE KEYS */;
-INSERT INTO `pagamento` VALUES (1,1,'2025-02-04',850.00,'MB Way'),(2,1,'2025-02-04',850.00,'Numerário'),(3,1,'2025-03-04',850.00,'Cartão'),(4,2,'2025-03-04',650.00,'Transferência'),(5,2,'2025-03-04',650.00,'MB Way'),(6,1,'2025-04-04',850.00,'Numerário'),(7,2,'2025-04-04',650.00,'Cartão'),(8,1,'2025-05-04',850.00,'Transferência'),(9,2,'2025-05-04',650.00,'MB Way'),(10,1,'2025-06-04',850.00,'Numerário'),(11,2,'2025-06-04',650.00,'Cartão'),(12,1,'2025-07-04',850.00,'Transferência'),(13,2,'2025-07-04',650.00,'MB Way'),(14,1,'2025-08-04',850.00,'Numerário'),(15,2,'2025-08-04',650.00,'Cartão'),(16,1,'2025-09-04',850.00,'Transferência'),(17,7,'2025-09-04',1750.00,'MB Way'),(18,7,'2025-09-04',1750.00,'Numerário'),(19,1,'2025-10-04',850.00,'Cartão'),(20,3,'2025-10-04',700.00,'Transferência'),(21,3,'2025-10-04',700.00,'MB Way'),(22,7,'2025-10-04',1750.00,'Numerário'),(23,1,'2025-11-04',850.00,'Cartão'),(24,3,'2025-11-04',700.00,'Transferência'),(25,7,'2025-11-04',1750.00,'MB Way'),(26,1,'2025-12-04',850.00,'Numerário'),(27,3,'2025-12-04',700.00,'Cartão'),(28,7,'2025-12-04',1750.00,'Transferência'),(29,1,'2026-01-04',850.00,'MB Way'),(30,3,'2026-01-04',700.00,'Numerário'),(31,4,'2026-01-04',1300.00,'Cartão'),(32,4,'2026-01-04',1300.00,'Transferência'),(33,7,'2026-01-04',1750.00,'MB Way'),(34,3,'2026-02-04',700.00,'Numerário'),(35,4,'2026-02-04',1300.00,'Cartão'),(36,7,'2026-02-04',1750.00,'Transferência'),(37,1,'2026-02-04',900.00,'MB Way'),(38,3,'2026-03-04',700.00,'Numerário'),(39,4,'2026-03-04',1300.00,'Cartão'),(40,1,'2026-03-04',900.00,'Transferência'),(41,7,'2026-03-04',1800.00,'MB Way'),(42,3,'2026-04-04',700.00,'Numerário'),(43,4,'2026-04-04',1300.00,'Cartão'),(44,1,'2026-04-04',900.00,'Transferência'),(45,7,'2026-04-04',1800.00,'MB Way'),(46,3,'2026-05-04',700.00,'Numerário'),(47,4,'2026-05-04',1300.00,'Cartão'),(48,1,'2026-05-04',900.00,'Transferência'),(49,7,'2026-05-04',1800.00,'MB Way'),(50,3,'2026-06-04',700.00,'Numerário'),(51,4,'2026-06-04',1300.00,'Cartão'),(52,6,'2026-06-04',550.00,'Transferência'),(53,6,'2026-06-04',550.00,'MB Way'),(54,1,'2026-06-04',900.00,'Numerário'),(55,7,'2026-06-04',1800.00,'Cartão'),(56,3,'2026-07-04',700.00,'Transferência'),(57,4,'2026-07-04',1300.00,'MB Way'),(58,6,'2026-07-04',550.00,'Numerário'),(59,1,'2026-07-04',900.00,'Cartão'),(60,7,'2026-07-04',1800.00,'Transferência'),(61,3,'2026-08-04',700.00,'MB Way'),(62,4,'2026-08-04',1300.00,'Numerário'),(63,6,'2026-08-04',550.00,'Cartão'),(64,1,'2026-08-04',900.00,'Transferência'),(65,7,'2026-08-04',1800.00,'MB Way'),(66,3,'2026-09-04',700.00,'Numerário'),(67,4,'2026-09-04',1300.00,'Cartão'),(68,6,'2026-09-04',550.00,'Transferência'),(69,1,'2026-09-04',900.00,'MB Way'),(70,8,'2026-09-18',800.00,'Numerário'),(71,8,'2026-09-18',800.00,'Cartão'),(72,4,'2026-10-04',1300.00,'Transferência'),(73,6,'2026-10-20',300.00,'MB Way'),(74,1,'2026-10-04',900.00,'Numerário'),(75,8,'2026-10-18',800.00,'Cartão'),(76,4,'2026-11-04',1300.00,'Transferência'),(77,1,'2026-11-04',900.00,'Numerário'),(78,8,'2026-11-18',800.00,'Cartão'),(79,4,'2026-12-04',1300.00,'Transferência'),(80,1,'2026-12-04',900.00,'Numerário'),(81,8,'2026-12-10',1600.00,'Transferência');
+INSERT INTO `pagamento` VALUES (1,1,'2025-02-04',850.00,'MB Way'),(2,1,'2025-02-04',850.00,'Numerário'),(3,1,'2025-03-04',850.00,'Cartão'),(4,2,'2025-03-04',650.00,'Transferência'),(5,2,'2025-03-04',650.00,'MB Way'),(6,1,'2025-04-04',850.00,'Numerário'),(7,2,'2025-04-04',650.00,'Cartão'),(8,1,'2025-05-04',850.00,'Transferência'),(9,2,'2025-05-04',650.00,'MB Way'),(10,1,'2025-06-04',850.00,'Numerário'),(11,2,'2025-06-04',650.00,'Cartão'),(12,1,'2025-07-04',850.00,'Transferência'),(13,2,'2025-07-04',650.00,'MB Way'),(14,1,'2025-08-04',850.00,'Numerário'),(15,2,'2025-08-04',650.00,'Cartão'),(16,1,'2025-09-04',850.00,'Transferência'),(17,7,'2025-09-04',1750.00,'MB Way'),(18,7,'2025-09-04',1750.00,'Numerário'),(19,1,'2025-10-04',850.00,'Cartão'),(20,3,'2025-10-04',700.00,'Transferência'),(21,3,'2025-10-04',700.00,'MB Way'),(22,7,'2025-10-04',1750.00,'Numerário'),(23,1,'2025-11-04',850.00,'Cartão'),(24,3,'2025-11-04',700.00,'Transferência'),(25,7,'2025-11-04',1750.00,'MB Way'),(26,1,'2025-12-04',850.00,'Numerário'),(27,3,'2025-12-04',700.00,'Cartão'),(28,7,'2025-12-04',1750.00,'Transferência'),(29,1,'2026-01-04',850.00,'MB Way'),(30,3,'2026-01-04',700.00,'Numerário'),(31,4,'2026-01-04',1300.00,'Cartão'),(32,4,'2026-01-04',1300.00,'Transferência'),(33,7,'2026-01-04',1750.00,'MB Way'),(34,3,'2026-02-04',700.00,'Numerário'),(35,4,'2026-02-04',1300.00,'Cartão'),(36,7,'2026-02-04',1750.00,'Transferência'),(37,1,'2026-02-04',900.00,'MB Way'),(38,3,'2026-03-04',700.00,'Numerário'),(39,4,'2026-03-04',1300.00,'Cartão'),(40,1,'2026-03-04',900.00,'Transferência'),(41,7,'2026-03-04',1800.00,'MB Way'),(42,3,'2026-04-04',700.00,'Numerário'),(43,4,'2026-04-04',1300.00,'Cartão'),(44,1,'2026-04-04',900.00,'Transferência'),(45,7,'2026-04-04',1800.00,'MB Way'),(46,3,'2026-05-04',700.00,'Numerário'),(47,4,'2026-05-04',1300.00,'Cartão'),(48,1,'2026-05-04',900.00,'Transferência'),(49,7,'2026-05-04',1800.00,'MB Way'),(50,3,'2026-06-04',700.00,'Numerário'),(51,4,'2026-06-04',1300.00,'Cartão'),(52,6,'2026-06-04',550.00,'Transferência'),(53,6,'2026-06-04',550.00,'MB Way'),(54,1,'2026-06-04',900.00,'Numerário'),(55,7,'2026-06-04',1800.00,'Cartão'),(56,3,'2026-07-04',700.00,'Transferência'),(57,4,'2026-07-04',1300.00,'MB Way'),(58,6,'2026-07-04',550.00,'Numerário'),(59,1,'2026-07-04',900.00,'Cartão'),(60,7,'2026-07-04',1800.00,'Transferência'),(61,3,'2026-08-04',700.00,'MB Way'),(62,4,'2026-08-04',1300.00,'Numerário'),(63,6,'2026-08-04',550.00,'Cartão'),(64,1,'2026-08-04',900.00,'Transferência'),(65,7,'2026-08-04',1800.00,'MB Way'),(66,3,'2026-09-04',700.00,'Numerário'),(67,4,'2026-09-04',1300.00,'Cartão'),(68,6,'2026-09-04',550.00,'Transferência'),(69,1,'2026-09-04',900.00,'MB Way'),(70,8,'2026-09-18',800.00,'Numerário'),(71,8,'2026-09-18',800.00,'Cartão'),(72,4,'2026-10-04',1300.00,'Transferência'),(73,6,'2026-10-04',300.00,'MB Way'),(74,1,'2026-10-04',900.00,'Numerário'),(75,8,'2026-10-18',800.00,'Cartão'),(76,4,'2026-11-04',1300.00,'Transferência'),(77,1,'2026-11-04',900.00,'Numerário'),(78,8,'2026-11-18',800.00,'Cartão'),(79,4,'2026-12-04',1300.00,'Transferência'),(80,1,'2026-12-04',900.00,'Numerário'),(81,8,'2026-12-10',1600.00,'Transferência');
 /*!40000 ALTER TABLE `pagamento` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_pagamento_bu` BEFORE UPDATE ON `pagamento` FOR EACH ROW BEGIN
-  IF NEW.valor < (SELECT COALESCE(SUM(valor_imputado), 0)
-                    FROM imputacao_pagamento WHERE id_pagamento = OLD.id_pagamento) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O valor do pagamento é inferior ao total já imputado.';
-  END IF;
-  IF NEW.id_inquilino <> OLD.id_inquilino AND EXISTS (
-       SELECT 1 FROM imputacao_pagamento WHERE id_pagamento = OLD.id_pagamento) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Não é possível mudar o inquilino de um pagamento já imputado.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `proprietario`
@@ -667,54 +518,6 @@ LOCK TABLES `renovacao_contrato` WRITE;
 INSERT INTO `renovacao_contrato` VALUES (1,1,'2026-02-01','2027-02-01',900.00),(6,1,'2026-03-01','2026-09-01',1800.00);
 /*!40000 ALTER TABLE `renovacao_contrato` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_renovacao_bi` BEFORE INSERT ON `renovacao_contrato` FOR EACH ROW BEGIN
-  DECLARE v_fim_anterior DATE;
-  DECLARE v_num_esperado INT;
-
-  SELECT COUNT(*) + 1 INTO v_num_esperado
-    FROM renovacao_contrato WHERE id_contrato = NEW.id_contrato;
-  IF NEW.num_renovacao <> v_num_esperado THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O número da renovação tem de ser o seguinte na sequência.';
-  END IF;
-
-  SELECT COALESCE(
-           (SELECT MAX(data_fim) FROM renovacao_contrato WHERE id_contrato = NEW.id_contrato),
-           (SELECT data_fim FROM contrato WHERE id_contrato = NEW.id_contrato))
-    INTO v_fim_anterior;
-  IF NEW.data_inicio <> v_fim_anterior THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'A renovação tem de começar na data de fim do período anterior.';
-  END IF;
-
-  
-  IF fn_imovel_ocupado((SELECT r.id_imovel FROM contrato c JOIN reserva r ON r.id_reserva = c.id_reserva
-                         WHERE c.id_contrato = NEW.id_contrato),
-                       NEW.data_inicio, NEW.data_fim,
-                       (SELECT id_reserva FROM contrato WHERE id_contrato = NEW.id_contrato)) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O período da renovação colide com outra reserva ou contrato do imóvel.';
-  END IF;
-
-  IF (SELECT estado_contrato FROM contrato WHERE id_contrato = NEW.id_contrato) = 'Cancelado' THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Não é possível renovar um contrato cancelado.';
-  END IF;
-END */;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `reserva`
@@ -763,23 +566,14 @@ UNLOCK TABLES;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_reserva_bi` BEFORE INSERT ON `reserva` FOR EACH ROW BEGIN
-  DECLARE v_estado_imovel VARCHAR(20);
-
-  SELECT estado INTO v_estado_imovel FROM imovel WHERE id_imovel = NEW.id_imovel;
-  IF NEW.estado_reserva IN ('Pendente','Aceite') AND v_estado_imovel <> 'Disponível' THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O imóvel não está disponível (em manutenção ou inativo).';
-  END IF;
-
-  
-  IF NEW.preco_acordado IS NULL THEN
-    SET NEW.preco_acordado = (SELECT preco_anunciado FROM imovel WHERE id_imovel = NEW.id_imovel);
-  END IF;
-
   IF NEW.estado_reserva IN ('Pendente','Aceite') THEN
-    IF fn_imovel_ocupado(NEW.id_imovel, NEW.data_check_in, NEW.data_check_out, 0) THEN
+    IF EXISTS (SELECT 1 FROM reserva r
+                WHERE r.id_imovel = NEW.id_imovel
+                  AND r.estado_reserva IN ('Pendente','Aceite')
+                  AND NEW.data_check_in  < r.data_check_out
+                  AND NEW.data_check_out > r.data_check_in) THEN
       SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ou contrato deste imóvel.';
+        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva deste imóvel.';
     END IF;
     IF EXISTS (SELECT 1 FROM bloqueio_disponibilidade b
                 WHERE b.id_imovel = NEW.id_imovel
@@ -805,19 +599,15 @@ DELIMITER ;
 /*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_reserva_bu` BEFORE UPDATE ON `reserva` FOR EACH ROW BEGIN
-  
-  IF EXISTS (SELECT 1 FROM contrato c WHERE c.id_reserva = OLD.id_reserva) AND
-     (NEW.estado_reserva <> OLD.estado_reserva OR NEW.id_imovel <> OLD.id_imovel OR
-      NEW.id_inquilino <> OLD.id_inquilino OR NEW.data_check_in <> OLD.data_check_in OR
-      NEW.data_check_out <> OLD.data_check_out OR NEW.preco_acordado <> OLD.preco_acordado) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Esta reserva já originou um contrato e não pode ser alterada.';
-  END IF;
-
   IF NEW.estado_reserva IN ('Pendente','Aceite') THEN
-    IF fn_imovel_ocupado(NEW.id_imovel, NEW.data_check_in, NEW.data_check_out, NEW.id_reserva) THEN
+    IF EXISTS (SELECT 1 FROM reserva r
+                WHERE r.id_imovel = NEW.id_imovel
+                  AND r.id_reserva <> NEW.id_reserva
+                  AND r.estado_reserva IN ('Pendente','Aceite')
+                  AND NEW.data_check_in  < r.data_check_out
+                  AND NEW.data_check_out > r.data_check_in) THEN
       SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ou contrato deste imóvel.';
+        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva deste imóvel.';
     END IF;
     IF EXISTS (SELECT 1 FROM bloqueio_disponibilidade b
                 WHERE b.id_imovel = NEW.id_imovel
@@ -988,27 +778,6 @@ SET character_set_client = @saved_cs_client;
 --
 -- Dumping events for database 'myairbnb'
 --
-/*!50106 SET @save_time_zone= @@TIME_ZONE */ ;
-/*!50106 DROP EVENT IF EXISTS `ev_atualizar_estados` */;
-DELIMITER ;;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;;
-/*!50003 SET character_set_client  = utf8mb4 */ ;;
-/*!50003 SET character_set_results = utf8mb4 */ ;;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;;
-/*!50003 SET @saved_time_zone      = @@time_zone */ ;;
-/*!50003 SET time_zone             = 'SYSTEM' */ ;;
-/*!50106 CREATE*/ /*!50117 DEFINER=`root`@`localhost`*/ /*!50106 EVENT `ev_atualizar_estados` ON SCHEDULE EVERY 1 DAY STARTS '2026-12-13 01:00:00' ON COMPLETION NOT PRESERVE ENABLE DO CALL sp_atualizar_estados() */ ;;
-/*!50003 SET time_zone             = @saved_time_zone */ ;;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;;
-/*!50003 SET character_set_results = @saved_cs_results */ ;;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;;
-DELIMITER ;
-/*!50106 SET TIME_ZONE= @save_time_zone */ ;
 
 --
 -- Dumping routines for database 'myairbnb'
@@ -1035,61 +804,6 @@ DELIMITER ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
 /*!50003 SET character_set_results = @saved_cs_results */ ;
 /*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 DROP FUNCTION IF EXISTS `fn_imovel_ocupado` */;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-CREATE DEFINER=`root`@`localhost` FUNCTION `fn_imovel_ocupado`(p_imovel INT UNSIGNED, p_inicio DATE, p_fim DATE,
-                                  p_excluir INT UNSIGNED) RETURNS tinyint(1)
-    READS SQL DATA
-BEGIN
-  RETURN EXISTS (SELECT 1 FROM reserva r
-                  WHERE r.id_imovel = p_imovel
-                    AND r.id_reserva <> p_excluir
-                    AND r.estado_reserva IN ('Pendente','Aceite')
-                    AND p_inicio < r.data_check_out
-                    AND p_fim    > r.data_check_in)
-      OR EXISTS (SELECT 1 FROM contrato c
-                   JOIN reserva r ON r.id_reserva = c.id_reserva
-                  WHERE r.id_imovel = p_imovel
-                    AND r.id_reserva <> p_excluir
-                    AND c.estado_contrato <> 'Cancelado'
-                    AND p_inicio < fn_fim_contrato(c.id_contrato)
-                    AND p_fim    > c.data_inicio);
-END ;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 DROP PROCEDURE IF EXISTS `sp_atualizar_estados` */;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_atualizar_estados`()
-BEGIN
-  UPDATE contrato
-     SET estado_contrato = 'Terminado'
-   WHERE estado_contrato = 'Em vigor'
-     AND fn_fim_contrato(id_contrato) < CURRENT_DATE;
-END ;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 /*!50003 DROP PROCEDURE IF EXISTS `sp_criar_contrato` */;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
@@ -1106,6 +820,7 @@ BEGIN
   DECLARE v_fim DATE;
   DECLARE v_valor DECIMAL(10,2);
   DECLARE v_inquilino INT UNSIGNED;
+  DECLARE v_estado VARCHAR(12);
   DECLARE EXIT HANDLER FOR SQLEXCEPTION
   BEGIN
     ROLLBACK;
@@ -1113,13 +828,15 @@ BEGIN
   END;
 
   START TRANSACTION;
-    SELECT data_check_in, data_check_out, preco_acordado, id_inquilino
-      INTO v_inicio, v_fim, v_valor, v_inquilino
-      FROM reserva WHERE id_reserva = p_reserva
-      FOR UPDATE;
+    SELECT r.data_check_in, r.data_check_out, COALESCE(r.preco_acordado, i.preco_anunciado),
+           r.id_inquilino, r.estado_reserva
+      INTO v_inicio, v_fim, v_valor, v_inquilino, v_estado
+      FROM reserva r JOIN imovel i ON i.id_imovel = r.id_imovel
+     WHERE r.id_reserva = p_reserva;
 
-    IF v_inicio IS NULL THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Reserva inexistente.';
+    IF v_estado IS NULL OR v_estado <> 'Aceite' THEN
+      SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Só é possível criar contrato a partir de uma reserva aceite.';
     END IF;
 
     INSERT INTO contrato (id_reserva, data_inicio, data_fim, valor_acordado, estado_contrato)
@@ -1173,64 +890,6 @@ DELIMITER ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
 /*!50003 SET character_set_results = @saved_cs_results */ ;
 /*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 DROP PROCEDURE IF EXISTS `sp_registar_pagamento` */;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_registar_pagamento`(
-  IN p_inquilino INT UNSIGNED, IN p_data DATE, IN p_valor DECIMAL(10,2),
-  IN p_metodo VARCHAR(15), OUT p_id_pagamento INT UNSIGNED)
-BEGIN
-  DECLARE v_resto DECIMAL(10,2) DEFAULT p_valor;
-  DECLARE v_obr INT UNSIGNED;
-  DECLARE v_divida DECIMAL(10,2);
-  DECLARE v_fim BOOL DEFAULT FALSE;
-  DECLARE cur CURSOR FOR
-    SELECT o.id_obrigacao,
-           o.valor_devido - COALESCE((SELECT SUM(ip.valor_imputado)
-                                        FROM imputacao_pagamento ip
-                                       WHERE ip.id_obrigacao = o.id_obrigacao), 0) AS divida
-      FROM obrigacao o
-      JOIN contrato_inquilino ci ON ci.id_contrato = o.id_contrato
-     WHERE ci.id_inquilino = p_inquilino
-     HAVING divida > 0
-     ORDER BY o.data_vencimento, o.id_obrigacao;
-  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fim = TRUE;
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION
-  BEGIN
-    ROLLBACK;
-    RESIGNAL;
-  END;
-
-  START TRANSACTION;
-    INSERT INTO pagamento (id_inquilino, data_pagamento, valor, metodo)
-    VALUES (p_inquilino, COALESCE(p_data, CURRENT_DATE), p_valor, p_metodo);
-    SET p_id_pagamento = LAST_INSERT_ID();
-
-    OPEN cur;
-    ciclo: LOOP
-      FETCH cur INTO v_obr, v_divida;
-      IF v_fim OR v_resto <= 0 THEN
-        LEAVE ciclo;
-      END IF;
-      INSERT INTO imputacao_pagamento (id_pagamento, id_obrigacao, valor_imputado)
-      VALUES (p_id_pagamento, v_obr, LEAST(v_resto, v_divida));
-      SET v_resto = v_resto - LEAST(v_resto, v_divida);
-    END LOOP;
-    CLOSE cur;
-  COMMIT;
-END ;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
 /*!50003 DROP PROCEDURE IF EXISTS `sp_renovar_contrato` */;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
@@ -1257,74 +916,17 @@ BEGIN
     IF v_inicio IS NULL THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Contrato inexistente.';
     END IF;
+    IF p_novo_fim <= v_inicio THEN
+      SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'A nova data de fim tem de ser posterior ao fim do período atual.';
+    END IF;
     SELECT COUNT(*) + 1 INTO v_num FROM renovacao_contrato WHERE id_contrato = p_contrato;
 
     INSERT INTO renovacao_contrato (id_contrato, num_renovacao, data_inicio, data_fim, valor_acordado)
     VALUES (p_contrato, v_num, v_inicio, p_novo_fim, p_novo_valor);
 
-    
-    UPDATE contrato SET estado_contrato = 'Em vigor'
-     WHERE id_contrato = p_contrato AND estado_contrato = 'Terminado'
-       AND p_novo_fim > CURRENT_DATE;
-
     CALL sp_gerar_rendas(p_contrato, v_inicio, p_novo_fim, p_novo_valor);
   COMMIT;
-END ;;
-DELIMITER ;
-/*!50003 SET sql_mode              = @saved_sql_mode */ ;
-/*!50003 SET character_set_client  = @saved_cs_client */ ;
-/*!50003 SET character_set_results = @saved_cs_results */ ;
-/*!50003 SET collation_connection  = @saved_col_connection */ ;
-/*!50003 DROP PROCEDURE IF EXISTS `sp_validar_imputacao` */;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_unicode_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_validar_imputacao`(
-  IN p_pagamento INT UNSIGNED, IN p_obrigacao INT UNSIGNED,
-  IN p_valor DECIMAL(10,2), IN p_pag_antigo INT UNSIGNED, IN p_obr_antiga INT UNSIGNED)
-BEGIN
-  DECLARE v_valor_pag DECIMAL(10,2);
-  DECLARE v_ja_pag    DECIMAL(10,2);
-  DECLARE v_devido    DECIMAL(10,2);
-  DECLARE v_ja_obr    DECIMAL(10,2);
-
-  SELECT valor INTO v_valor_pag FROM pagamento WHERE id_pagamento = p_pagamento;
-  
-  SELECT COALESCE(SUM(valor_imputado), 0) INTO v_ja_pag
-    FROM imputacao_pagamento
-   WHERE id_pagamento = p_pagamento
-     AND NOT (id_pagamento <=> p_pag_antigo AND id_obrigacao <=> p_obr_antiga);
-  IF v_ja_pag + p_valor > v_valor_pag THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O total imputado excede o valor do pagamento.';
-  END IF;
-
-  SELECT valor_devido INTO v_devido FROM obrigacao WHERE id_obrigacao = p_obrigacao;
-  SELECT COALESCE(SUM(valor_imputado), 0) INTO v_ja_obr
-    FROM imputacao_pagamento
-   WHERE id_obrigacao = p_obrigacao
-     AND NOT (id_pagamento <=> p_pag_antigo AND id_obrigacao <=> p_obr_antiga);
-  IF v_ja_obr + p_valor > v_devido THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O valor imputado excede o valor em dívida da obrigação.';
-  END IF;
-
-  IF NOT EXISTS (
-       SELECT 1
-         FROM pagamento p
-         JOIN obrigacao o           ON o.id_obrigacao = p_obrigacao
-         JOIN contrato_inquilino ci ON ci.id_contrato = o.id_contrato
-                                   AND ci.id_inquilino = p.id_inquilino
-        WHERE p.id_pagamento = p_pagamento) THEN
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'O inquilino que pagou não é interveniente do contrato desta obrigação.';
-  END IF;
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -1459,7 +1061,7 @@ USE `myairbnb`;
 /*!50001 SET collation_connection      = utf8mb4_unicode_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_reservas` AS select `r`.`id_reserva` AS `id_reserva`,`r`.`data_solicitacao` AS `data_solicitacao`,`r`.`data_check_in` AS `data_check_in`,`r`.`data_check_out` AS `data_check_out`,(to_days(`r`.`data_check_out`) - to_days(`r`.`data_check_in`)) AS `noites`,`r`.`preco_acordado` AS `preco_acordado`,round(((`r`.`preco_acordado` * (to_days(`r`.`data_check_out`) - to_days(`r`.`data_check_in`))) / 30),2) AS `custo_total`,`r`.`estado_reserva` AS `estado_reserva`,`i`.`id_imovel` AS `id_imovel`,`i`.`titulo` AS `imovel`,`i`.`tipologia` AS `tipologia`,`q`.`id_inquilino` AS `id_inquilino`,`q`.`nome` AS `inquilino`,`c`.`id_contrato` AS `id_contrato` from (((`reserva` `r` join `imovel` `i` on((`i`.`id_imovel` = `r`.`id_imovel`))) join `inquilino` `q` on((`q`.`id_inquilino` = `r`.`id_inquilino`))) left join `contrato` `c` on((`c`.`id_reserva` = `r`.`id_reserva`))) */;
+/*!50001 VIEW `v_reservas` AS select `r`.`id_reserva` AS `id_reserva`,`r`.`data_solicitacao` AS `data_solicitacao`,`r`.`data_check_in` AS `data_check_in`,`r`.`data_check_out` AS `data_check_out`,(to_days(`r`.`data_check_out`) - to_days(`r`.`data_check_in`)) AS `noites`,coalesce(`r`.`preco_acordado`,`i`.`preco_anunciado`) AS `preco_acordado`,round(((coalesce(`r`.`preco_acordado`,`i`.`preco_anunciado`) * (to_days(`r`.`data_check_out`) - to_days(`r`.`data_check_in`))) / 30),2) AS `custo_total`,`r`.`estado_reserva` AS `estado_reserva`,`i`.`id_imovel` AS `id_imovel`,`i`.`titulo` AS `imovel`,`i`.`tipologia` AS `tipologia`,`q`.`id_inquilino` AS `id_inquilino`,`q`.`nome` AS `inquilino`,`c`.`id_contrato` AS `id_contrato` from (((`reserva` `r` join `imovel` `i` on((`i`.`id_imovel` = `r`.`id_imovel`))) join `inquilino` `q` on((`q`.`id_inquilino` = `r`.`id_inquilino`))) left join `contrato` `c` on((`c`.`id_reserva` = `r`.`id_reserva`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;

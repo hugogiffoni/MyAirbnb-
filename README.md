@@ -10,16 +10,15 @@ Base de dados em **MySQL 8** e interface web em **PHP 8 + HTML/CSS/JS**, tal com
 ```
 sql/        Scripts SQL, a executar por ordem numérica
   01_schema.sql      Criação da BD e das 14 tabelas (PK, FK, UNIQUE, CHECK)
-  02_triggers.sql    Triggers de integridade e regras de negócio
-  03_procedures.sql  Procedimentos (criar contrato, renovar, gerar obrigações, ...) e evento diário
+  02_triggers.sql    Triggers: histórico de preços, sobreposição de reservas, limite das imputações
+  03_procedures.sql  Procedimentos: criar contrato, renovar contrato, gerar rendas
   04_views.sql       Vistas (imóveis disponíveis, estado das obrigações, extratos, ...)
   05_dados.sql       Povoamento com dados de teste
   06_admin.sql       Utilizadores e permissões MySQL
   06b_admin_mysql8.sql  Permissão SHOW_ROUTINE para backups (só MySQL 8, não MariaDB)
-  07_consultas.sql   Consultas de exemplo (filtros e estatísticas)
 dump/       Dump completo da BD (estrutura + dados + triggers + rotinas + eventos)
 app/        Aplicação web em PHP
-scripts/    Instalação e backup (Windows .bat e Linux .sh)
+scripts/    Backup (Windows .bat e Linux .sh)
 docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao LibreOffice Base
 ```
 
@@ -27,7 +26,7 @@ docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao 
 
 1. Importar a base de dados (escolher **uma** das opções):
    - `mysql -u root -p < dump/myairbnb_dump.sql`
-   - ou correr os scripts `sql/01..06` por ordem (`scripts/instalar.bat` / `scripts/instalar.sh`).
+   - ou correr os scripts `sql/01..06` por ordem (no XAMPP: `C:\xampp\mysql\bin\mysql.exe -u root < sql\01_schema.sql`, etc.).
 2. Ajustar as credenciais em `app/config.php` (por omissão usa o utilizador `myairbnb_app` criado em `06_admin.sql`).
 3. Servir a pasta `app/`:
    - XAMPP: copiar `app/` para `C:\xampp\htdocs\myairbnb` e abrir `http://localhost/myairbnb`;
@@ -37,11 +36,11 @@ docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao 
 
 | Página | Função |
 |---|---|
-| `index.php` | Painel: indicadores, rendas em atraso, reservas por decidir |
+| `index.php` | Página inicial com os módulos |
 | `imoveis.php`, `imovel.php` | Pesquisa com filtros; ficha com preço, comodidades, bloqueios e histórico |
 | `reservas.php` | Registo de reservas, estados e conversão em contrato |
 | `contratos.php`, `contrato.php` | Filtros; intervenientes, renovações e obrigações |
-| `pagamentos.php`, `pagamento.php` | Registo de pagamentos e imputação às obrigações |
+| `pagamentos.php`, `pagamento.php` | Registo de pagamentos e distribuição pelas obrigações |
 | `inquilinos.php`, `inquilino.php` | Inquilinos, proprietários e extrato de conta |
 | `estatisticas.php` | Agregações (tipologia, estados, faturação mensal, ocupação) |
 | `tabelas.php`, `crud.php` | CRUD genérico das 14 tabelas |
