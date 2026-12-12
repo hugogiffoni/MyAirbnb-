@@ -19,7 +19,7 @@ sql/        Scripts SQL, a executar por ordem numérica
 dump/       Dump completo da BD (estrutura + dados + triggers + rotinas)
 app/        Aplicação web em PHP
 scripts/    Backup (Windows .bat e Linux .sh)
-docs/       Relatório da Fase III completo e versão reduzida (docx/pdf), capturas de ecrã,
+docs/       Relatório da Fase III (docx/pdf, versão de entrega), capturas de ecrã,
             imagens/ (diagrama do modelo relacional) e ligação ao LibreOffice Base
 ```
 
