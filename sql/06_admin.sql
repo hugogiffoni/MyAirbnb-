@@ -27,7 +27,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON myairbnb.* TO 'myairbnb_app'@'l
 -- Consulta (ex.: LibreOffice Base para relatórios): só leitura
 GRANT SELECT ON myairbnb.* TO 'myairbnb_consulta'@'localhost';
 
--- Cópias de segurança (mysqldump com rotinas, triggers e eventos)
+-- Cópias de segurança (mysqldump com rotinas e triggers)
 GRANT SELECT, SHOW VIEW, TRIGGER, EVENT, LOCK TABLES ON myairbnb.* TO 'myairbnb_backup'@'localhost';
 GRANT PROCESS ON *.* TO 'myairbnb_backup'@'localhost';
 
