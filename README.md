@@ -19,7 +19,7 @@ sql/        Scripts SQL, a executar por ordem numérica
 dump/       Dump completo da BD (estrutura + dados + triggers + rotinas + eventos)
 app/        Aplicação web em PHP
 scripts/    Instalação e backup (Windows .bat e Linux .sh)
-docs/       Relatório da Fase III e capturas de ecrã
+docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao LibreOffice Base
 ```
 
 ## Instalação rápida (XAMPP / WAMP / MySQL + PHP)
@@ -31,6 +31,19 @@ docs/       Relatório da Fase III e capturas de ecrã
 3. Servir a pasta `app/`:
    - XAMPP: copiar `app/` para `C:\xampp\htdocs\myairbnb` e abrir `http://localhost/myairbnb`;
    - ou `php -S localhost:8000 -t app` e abrir `http://localhost:8000`.
+
+## Aplicação
+
+| Página | Função |
+|---|---|
+| `index.php` | Painel: indicadores, rendas em atraso, reservas por decidir |
+| `imoveis.php`, `imovel.php` | Pesquisa com filtros; ficha com preço, comodidades, bloqueios e histórico |
+| `reservas.php` | Registo de reservas, estados e conversão em contrato |
+| `contratos.php`, `contrato.php` | Filtros; intervenientes, renovações e obrigações |
+| `pagamentos.php`, `pagamento.php` | Registo de pagamentos e imputação às obrigações |
+| `inquilinos.php`, `inquilino.php` | Inquilinos, proprietários e extrato de conta |
+| `estatisticas.php` | Agregações (tipologia, estados, faturação mensal, ocupação) |
+| `tabelas.php`, `crud.php` | CRUD genérico das 14 tabelas |
 
 ## Backup
 
