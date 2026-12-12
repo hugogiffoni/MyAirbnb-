@@ -2,13 +2,14 @@
 -- MyAirbnb — Gestão de Imóveis para Arrendamento
 -- 01_schema.sql : criação da base de dados e das tabelas
 -- Modelo relacional da secção 5 da proposta (Fase II, v2): 14 tabelas.
--- SGBD: MySQL 8.0.16+ (necessário para as restrições CHECK serem aplicadas)
+-- SGBD: MySQL 8.0.16+ (necessário para as restrições CHECK serem aplicadas);
+-- também compatível com MariaDB 10.4+ (XAMPP).
 -- =====================================================================
 
 DROP DATABASE IF EXISTS myairbnb;
 CREATE DATABASE myairbnb
   CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
+  COLLATE utf8mb4_unicode_ci;
 USE myairbnb;
 
 -- ---------------------------------------------------------------------
