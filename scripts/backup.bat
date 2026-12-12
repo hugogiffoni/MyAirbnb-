@@ -1,5 +1,5 @@
 @echo off
-REM Copia de seguranca da BD MyAirbnb (estrutura + dados + triggers + rotinas + eventos)
+REM Copia de seguranca da BD MyAirbnb (estrutura + dados + triggers + rotinas)
 REM Restauro: mysql -u root -p < dump\backup_....sql
 set DUMP=C:\xampp\mysql\bin\mysqldump.exe
 if not exist "%DUMP%" set DUMP=mysqldump

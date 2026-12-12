@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cópia de segurança da BD MyAirbnb (estrutura + dados + triggers + rotinas + eventos)
+# Cópia de segurança da BD MyAirbnb (estrutura + dados + triggers + rotinas)
 # Uso: ./backup.sh            -> dump/backup_AAAAMMDD_HHMM.sql
 # Restauro: mysql -u root -p < dump/backup_....sql
 set -e

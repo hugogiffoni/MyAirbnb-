@@ -16,10 +16,11 @@ sql/        Scripts SQL, a executar por ordem numérica
   05_dados.sql       Povoamento com dados de teste
   06_admin.sql       Utilizadores e permissões MySQL
   06b_admin_mysql8.sql  Permissão SHOW_ROUTINE para backups (só MySQL 8, não MariaDB)
-dump/       Dump completo da BD (estrutura + dados + triggers + rotinas + eventos)
+dump/       Dump completo da BD (estrutura + dados + triggers + rotinas)
 app/        Aplicação web em PHP
 scripts/    Backup (Windows .bat e Linux .sh)
-docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao LibreOffice Base
+docs/       Relatório da Fase III completo e versão reduzida (docx/pdf), capturas de ecrã,
+            imagens/ (diagrama do modelo relacional) e ligação ao LibreOffice Base
 ```
 
 ## Instalação rápida (XAMPP / WAMP / MySQL + PHP)
@@ -47,10 +48,10 @@ docs/       Relatório da Fase III (docx/pdf), capturas de ecrã e ligação ao 
 
 ## Backup
 
-`scripts/backup.bat` (Windows) ou `scripts/backup.sh` (Linux) fazem `mysqldump` com triggers, rotinas e eventos
+`scripts/backup.bat` (Windows) ou `scripts/backup.sh` (Linux) fazem `mysqldump` com triggers e rotinas
 para a pasta `dump/`.
 
 ## Uso de IA
 
 Foi usada IA generativa (Claude, Anthropic) como apoio à escrita de código SQL/PHP e à redação do relatório,
-conforme declarado no relatório. Todo o código foi revisto pelo autor.
+conforme declarado no relatório. Todo o código foi revisto e testado integralmente pelo autor.
