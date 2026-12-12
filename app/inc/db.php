@@ -16,6 +16,8 @@ function db(): PDO
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
+        // mesma collation da BD, rotinas e vistas (evita "Illegal mix of collations")
+        $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
     }
     return $pdo;
 }
@@ -75,9 +77,9 @@ function erro_bd(PDOException $e): string
                 return "Já existe um registo com o mesmo valor de $campo.";
             }
             return 'Registo duplicado.';
-        case 1451: return 'Não é possível apagar/alterar: existem registos dependentes. '
+        case 1451: case 1217: return 'Não é possível apagar/alterar: existem registos dependentes. '
                         . 'O histórico é preservado, por isso o registo tem de ficar.';
-        case 1452: return 'Referência inválida: o registo associado não existe.';
+        case 1452: case 1216: return 'Referência inválida: o registo associado não existe.';
         case 3819:
             if (preg_match("/constraint '(\\w+)'/", $msg, $m)) {
                 return 'Valor inválido (restrição ' . $m[1] . ' violada). ' . explicar_check($m[1]);

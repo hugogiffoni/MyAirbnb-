@@ -6,7 +6,7 @@
 -- também compatível com MariaDB 10.4+ (XAMPP).
 -- =====================================================================
 
-SET NAMES utf8mb4;
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 DROP DATABASE IF EXISTS myairbnb;
 CREATE DATABASE myairbnb
   CHARACTER SET utf8mb4

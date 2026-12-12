@@ -3,7 +3,7 @@
 -- Os contratos, rendas e imputações são criados através dos
 -- procedimentos, tal como acontece na aplicação.
 -- =====================================================================
-SET NAMES utf8mb4;
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE myairbnb;
 
 -- ---------------------------------------------------------------------

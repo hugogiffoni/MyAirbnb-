@@ -3,7 +3,7 @@
 -- Agrupam as operações do ciclo de vida do arrendamento numa transação,
 -- para que nunca fiquem dados a meio (ex.: contrato sem obrigações).
 -- =====================================================================
-SET NAMES utf8mb4;
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE myairbnb;
 
 DELIMITER $$
