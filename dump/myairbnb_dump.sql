@@ -45,7 +45,7 @@ CREATE TABLE `bloqueio_disponibilidade` (
   CONSTRAINT `fk_bloqueio_imovel` FOREIGN KEY (`id_imovel`) REFERENCES `imovel` (`id_imovel`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `ck_bloqueio_datas` CHECK ((`data_fim` >= `data_inicio`)),
   CONSTRAINT `ck_bloqueio_motivo` CHECK ((`motivo` in (_utf8mb4'Manutenção',_utf8mb4'Uso do proprietário',_utf8mb4'Outro')))
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -54,7 +54,7 @@ CREATE TABLE `bloqueio_disponibilidade` (
 
 LOCK TABLES `bloqueio_disponibilidade` WRITE;
 /*!40000 ALTER TABLE `bloqueio_disponibilidade` DISABLE KEYS */;
-INSERT INTO `bloqueio_disponibilidade` VALUES (1,9,'2027-01-05','2027-01-20','Manutenção','Pintura interior e revisão da canalização'),(2,12,'2026-12-20','2027-01-05','Uso do proprietário','Férias de Natal do proprietário'),(3,2,'2026-10-02','2026-10-31','Manutenção','Substituição do esquentador'),(4,11,'2026-12-01','2027-02-28','Outro','Obras no condomínio');
+INSERT INTO `bloqueio_disponibilidade` VALUES (1,6,'2027-01-05','2027-01-20','Manutenção','Pintura interior'),(2,5,'2027-02-01','2027-02-15','Uso do proprietário','Férias do proprietário'),(3,8,'2026-12-01','2027-02-28','Outro','Obras no condomínio');
 /*!40000 ALTER TABLE `bloqueio_disponibilidade` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -71,7 +71,7 @@ CREATE TABLE `comodidade` (
   `descricao` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_comodidade`),
   UNIQUE KEY `uq_comodidade_designacao` (`designacao`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -80,7 +80,7 @@ CREATE TABLE `comodidade` (
 
 LOCK TABLES `comodidade` WRITE;
 /*!40000 ALTER TABLE `comodidade` DISABLE KEYS */;
-INSERT INTO `comodidade` VALUES (1,'Wi-Fi','Internet de fibra incluída'),(2,'Ar condicionado','Sistema de climatização frio/quente'),(3,'Piscina','Piscina privada ou de condomínio'),(4,'Garagem','Lugar de estacionamento coberto'),(5,'Varanda','Varanda ou terraço'),(6,'Máquina de lavar','Máquina de lavar roupa'),(7,'Mobilado','Imóvel totalmente mobilado'),(8,'Elevador','Edifício com elevador'),(9,'Animais permitidos','Aceita animais de estimação'),(10,'Vista mar','Vista para o mar');
+INSERT INTO `comodidade` VALUES (1,'Wi-Fi','Internet de fibra incluída'),(2,'Ar condicionado','Sistema de climatização frio/quente'),(3,'Piscina','Piscina privada ou de condomínio'),(4,'Garagem','Lugar de estacionamento coberto'),(5,'Varanda','Varanda ou terraço'),(6,'Mobilado','Imóvel totalmente mobilado');
 /*!40000 ALTER TABLE `comodidade` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -105,7 +105,7 @@ CREATE TABLE `contrato` (
   CONSTRAINT `ck_contrato_datas` CHECK ((`data_fim` > `data_inicio`)),
   CONSTRAINT `ck_contrato_estado` CHECK ((`estado_contrato` in (_utf8mb4'Em vigor',_utf8mb4'Terminado',_utf8mb4'Cancelado'))),
   CONSTRAINT `ck_contrato_valor` CHECK ((`valor_acordado` > 0))
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -114,7 +114,7 @@ CREATE TABLE `contrato` (
 
 LOCK TABLES `contrato` WRITE;
 /*!40000 ALTER TABLE `contrato` DISABLE KEYS */;
-INSERT INTO `contrato` VALUES (1,1,'2025-02-01','2026-02-01',850.00,'Em vigor'),(2,2,'2025-03-01','2025-09-01',650.00,'Terminado'),(3,3,'2025-10-01','2026-10-01',700.00,'Terminado'),(4,4,'2026-01-01','2027-01-01',1300.00,'Em vigor'),(5,5,'2026-06-01','2027-06-01',550.00,'Em vigor'),(6,6,'2025-09-01','2026-03-01',1750.00,'Terminado'),(7,7,'2026-09-15','2027-09-15',800.00,'Em vigor');
+INSERT INTO `contrato` VALUES (1,1,'2026-01-01','2026-07-01',900.00,'Em vigor'),(2,2,'2025-09-01','2026-03-01',650.00,'Terminado'),(3,3,'2026-07-01','2027-01-01',1300.00,'Em vigor'),(4,4,'2026-09-01','2027-03-01',550.00,'Em vigor');
 /*!40000 ALTER TABLE `contrato` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -143,7 +143,7 @@ CREATE TABLE `contrato_inquilino` (
 
 LOCK TABLES `contrato_inquilino` WRITE;
 /*!40000 ALTER TABLE `contrato_inquilino` DISABLE KEYS */;
-INSERT INTO `contrato_inquilino` VALUES (1,1,'Titular'),(2,2,'Titular'),(3,3,'Titular'),(4,4,'Titular'),(4,5,'Ocupante'),(5,6,'Titular'),(6,7,'Titular'),(7,3,'Ocupante'),(7,8,'Titular');
+INSERT INTO `contrato_inquilino` VALUES (1,1,'Titular'),(2,2,'Titular'),(3,4,'Titular'),(3,5,'Ocupante'),(4,6,'Titular');
 /*!40000 ALTER TABLE `contrato_inquilino` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -165,7 +165,7 @@ CREATE TABLE `historico_preco` (
   CONSTRAINT `fk_historico_imovel` FOREIGN KEY (`id_imovel`) REFERENCES `imovel` (`id_imovel`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `ck_historico_datas` CHECK (((`data_fim` is null) or (`data_fim` >= `data_inicio`))),
   CONSTRAINT `ck_historico_preco` CHECK ((`preco_anunciado` > 0))
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -174,7 +174,7 @@ CREATE TABLE `historico_preco` (
 
 LOCK TABLES `historico_preco` WRITE;
 /*!40000 ALTER TABLE `historico_preco` DISABLE KEYS */;
-INSERT INTO `historico_preco` VALUES (1,1,850.00,'2024-06-01','2025-09-01'),(2,2,650.00,'2024-06-01','2025-09-01'),(3,3,1200.00,'2024-06-01','2025-09-01'),(4,4,550.00,'2024-06-01',NULL),(5,5,1800.00,'2024-06-01','2025-09-01'),(6,6,800.00,'2024-06-01',NULL),(7,7,900.00,'2024-06-01',NULL),(8,8,1000.00,'2024-06-01',NULL),(9,9,950.00,'2024-06-01',NULL),(10,10,1600.00,'2024-06-01',NULL),(11,11,600.00,'2024-06-01',NULL),(12,12,2200.00,'2024-06-01',NULL),(13,1,900.00,'2025-09-01','2026-06-01'),(14,2,700.00,'2025-09-01',NULL),(15,3,1300.00,'2025-09-01',NULL),(16,5,1750.00,'2025-09-01',NULL),(17,1,950.00,'2026-06-01',NULL);
+INSERT INTO `historico_preco` VALUES (1,1,850.00,'2024-06-01','2025-09-01'),(2,2,650.00,'2024-06-01','2025-09-01'),(3,3,1300.00,'2024-06-01',NULL),(4,4,550.00,'2024-06-01',NULL),(5,5,1750.00,'2024-06-01',NULL),(6,6,800.00,'2024-06-01',NULL),(7,7,900.00,'2024-06-01',NULL),(8,8,600.00,'2024-06-01',NULL),(9,1,900.00,'2025-09-01',NULL),(10,2,700.00,'2025-09-01',NULL);
 /*!40000 ALTER TABLE `historico_preco` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -204,7 +204,7 @@ CREATE TABLE `imovel` (
   CONSTRAINT `ck_imovel_estado` CHECK ((`estado` in (_utf8mb4'Disponível',_utf8mb4'Em manutenção',_utf8mb4'Inativo'))),
   CONSTRAINT `ck_imovel_preco` CHECK ((`preco_anunciado` > 0)),
   CONSTRAINT `ck_imovel_tipologia` CHECK ((`tipologia` in (_utf8mb4'T0',_utf8mb4'T1',_utf8mb4'T2',_utf8mb4'T3',_utf8mb4'T4',_utf8mb4'Vivenda')))
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -213,7 +213,7 @@ CREATE TABLE `imovel` (
 
 LOCK TABLES `imovel` WRITE;
 /*!40000 ALTER TABLE `imovel` DISABLE KEYS */;
-INSERT INTO `imovel` VALUES (1,1,'T2 renovado junto à Sé','Rua do Município, 12, 2.º Esq.','8000-398','Faro','T2',950.00,'Disponível'),(2,1,'T1 perto da Universidade','Rua Dr. José de Matos, 45, 1.º','8005-139','Faro','T1',700.00,'Disponível'),(3,2,'T3 com piscina em Loulé','Urbanização Quinta do Romão, Lt 7','8100-273','Loulé','T3',1300.00,'Disponível'),(4,2,'T0 no centro de Albufeira','Rua 5 de Outubro, 30, R/C','8200-109','Albufeira','T0',550.00,'Disponível'),(5,3,'Vivenda com jardim em Tavira','Sítio da Asseca, Caixa Postal 512','8800-118','Tavira','Vivenda',1750.00,'Disponível'),(6,3,'T2 vista ria em Olhão','Avenida 5 de Outubro, 88, 3.º Dto.','8700-304','Olhão','T2',800.00,'Disponível'),(7,4,'T1 na Praia da Rocha','Avenida Tomás Cabreira, 20, 6.º','8500-802','Portimão','T1',900.00,'Disponível'),(8,4,'T3 familiar em Portimão','Rua Júdice Fialho, 14, 2.º','8500-555','Portimão','T3',1000.00,'Disponível'),(9,5,'T2 no centro histórico de Lagos','Rua Cândido dos Reis, 61, 1.º','8600-681','Lagos','T2',950.00,'Disponível'),(10,5,'T4 com terraço em Lagos','Rua da Atalaia, 3','8600-315','Lagos','T4',1600.00,'Disponível'),(11,6,'T1 económico em Quarteira','Rua Vasco da Gama, 9, 4.º','8125-251','Quarteira','T1',600.00,'Em manutenção'),(12,6,'Vivenda T3 em Vilamoura','Rua do Golfe, 22','8125-406','Vilamoura','Vivenda',2200.00,'Disponível');
+INSERT INTO `imovel` VALUES (1,1,'T2 renovado junto à Sé','Rua do Município, 12, 2.º Esq.','8000-398','Faro','T2',900.00,'Disponível'),(2,1,'T1 perto da Universidade','Rua Dr. José de Matos, 45, 1.º','8005-139','Faro','T1',700.00,'Disponível'),(3,2,'T3 com piscina em Loulé','Urbanização Quinta do Romão, Lt 7','8100-273','Loulé','T3',1300.00,'Disponível'),(4,2,'T0 no centro de Albufeira','Rua 5 de Outubro, 30, R/C','8200-109','Albufeira','T0',550.00,'Disponível'),(5,3,'Vivenda com jardim em Tavira','Sítio da Asseca, Caixa Postal 512','8800-118','Tavira','Vivenda',1750.00,'Disponível'),(6,3,'T2 vista ria em Olhão','Avenida 5 de Outubro, 88, 3.º Dto.','8700-304','Olhão','T2',800.00,'Disponível'),(7,4,'T1 na Praia da Rocha','Avenida Tomás Cabreira, 20, 6.º','8500-802','Portimão','T1',900.00,'Disponível'),(8,4,'T1 económico em Quarteira','Rua Vasco da Gama, 9, 4.º','8125-251','Quarteira','T1',600.00,'Em manutenção');
 /*!40000 ALTER TABLE `imovel` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
@@ -282,7 +282,7 @@ CREATE TABLE `imovel_comodidade` (
 
 LOCK TABLES `imovel_comodidade` WRITE;
 /*!40000 ALTER TABLE `imovel_comodidade` DISABLE KEYS */;
-INSERT INTO `imovel_comodidade` VALUES (1,1),(2,1),(3,1),(4,1),(5,1),(6,1),(7,1),(8,1),(9,1),(10,1),(11,1),(12,1),(1,2),(3,2),(5,2),(7,2),(10,2),(12,2),(3,3),(5,3),(12,3),(3,4),(5,4),(8,4),(10,4),(12,4),(3,5),(6,5),(7,5),(10,5),(12,5),(1,6),(6,6),(8,6),(10,6),(1,7),(2,7),(4,7),(9,7),(7,8),(8,8),(11,8),(3,9),(5,9),(12,9),(6,10),(7,10),(12,10);
+INSERT INTO `imovel_comodidade` VALUES (1,1),(2,1),(3,1),(4,1),(5,1),(6,1),(7,1),(8,1),(1,2),(3,2),(5,2),(7,2),(3,3),(5,3),(3,4),(5,4),(5,5),(6,5),(7,5),(1,6),(2,6),(4,6);
 /*!40000 ALTER TABLE `imovel_comodidade` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -311,7 +311,7 @@ CREATE TABLE `imputacao_pagamento` (
 
 LOCK TABLES `imputacao_pagamento` WRITE;
 /*!40000 ALTER TABLE `imputacao_pagamento` DISABLE KEYS */;
-INSERT INTO `imputacao_pagamento` VALUES (1,1,850.00),(2,2,850.00),(3,3,850.00),(4,14,650.00),(5,15,650.00),(6,4,850.00),(7,16,650.00),(8,5,850.00),(9,17,650.00),(10,6,850.00),(11,18,650.00),(12,7,850.00),(13,19,650.00),(14,8,850.00),(15,20,650.00),(16,9,850.00),(17,60,1750.00),(18,61,1750.00),(19,10,850.00),(20,21,700.00),(21,22,700.00),(22,62,1750.00),(23,11,850.00),(24,23,700.00),(25,63,1750.00),(26,12,850.00),(27,24,700.00),(28,64,1750.00),(29,13,850.00),(30,25,700.00),(31,34,1300.00),(32,35,1300.00),(33,65,1750.00),(34,26,700.00),(35,36,1300.00),(36,66,1750.00),(37,80,900.00),(38,27,700.00),(39,37,1300.00),(40,81,900.00),(41,92,1800.00),(42,28,700.00),(43,38,1300.00),(44,82,900.00),(45,93,1800.00),(46,29,700.00),(47,39,1300.00),(48,83,900.00),(49,94,1800.00),(50,30,700.00),(51,40,1300.00),(52,47,550.00),(53,48,550.00),(54,84,900.00),(55,95,1800.00),(56,31,700.00),(57,41,1300.00),(58,49,550.00),(59,85,900.00),(60,96,1800.00),(61,32,700.00),(62,42,1300.00),(63,50,550.00),(64,86,900.00),(65,97,1800.00),(66,33,700.00),(67,43,1300.00),(68,51,550.00),(69,87,900.00),(70,67,800.00),(71,68,800.00),(72,44,1300.00),(73,52,300.00),(74,88,900.00),(75,69,800.00),(76,45,1300.00),(77,89,900.00),(78,70,800.00),(79,46,1300.00),(80,90,900.00),(81,71,800.00),(81,72,800.00);
+INSERT INTO `imputacao_pagamento` VALUES (1,1,900.00),(1,2,900.00),(2,3,900.00),(3,4,900.00),(4,5,900.00),(5,6,900.00),(6,7,900.00),(7,29,950.00),(8,30,950.00),(9,31,950.00),(10,32,950.00),(11,33,950.00),(12,34,950.00),(13,8,650.00),(13,9,650.00),(14,10,650.00),(15,11,650.00),(16,12,650.00),(17,13,650.00),(18,14,650.00),(19,15,1300.00),(19,16,1300.00),(20,17,1300.00),(21,18,1300.00),(22,19,1300.00),(23,20,1300.00),(24,21,1300.00),(25,22,550.00),(25,23,550.00),(26,24,300.00);
 /*!40000 ALTER TABLE `imputacao_pagamento` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
@@ -379,7 +379,7 @@ CREATE TABLE `inquilino` (
   UNIQUE KEY `uq_inquilino_email` (`email`),
   CONSTRAINT `ck_inquilino_email` CHECK ((`email` like _utf8mb4'%_@_%._%')),
   CONSTRAINT `ck_inquilino_nif` CHECK (regexp_like(`nif`,_utf8mb4'^[0-9]{9}$'))
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -388,7 +388,7 @@ CREATE TABLE `inquilino` (
 
 LOCK TABLES `inquilino` WRITE;
 /*!40000 ALTER TABLE `inquilino` DISABLE KEYS */;
-INSERT INTO `inquilino` VALUES (1,'201234567','Rui Miguel Santos','rui.santos@mail.pt','921234567','2025-01-05'),(2,'202345678','Beatriz Lopes','beatriz.lopes@mail.pt','922345678','2025-02-10'),(3,'203456789','Tiago Almeida','tiago.almeida@mail.pt','923456789','2025-08-20'),(4,'204567890','Inês Carvalho','ines.carvalho@mail.pt','924567890','2025-11-02'),(5,'205678901','Diogo Ferreira','diogo.ferreira@mail.pt','925678901','2025-11-02'),(6,'206789012','Mariana Ribeiro','mariana.ribeiro@mail.pt','926789012','2026-04-18'),(7,'207890123','Pedro Nunes','pedro.nunes@mail.pt','927890123','2025-07-30'),(8,'208901234','Catarina Sousa','catarina.sousa@mail.pt','928901234','2026-08-01'),(9,'209012345','Lucas Oliveira','lucas.oliveira@mail.pt','929012345','2026-10-12'),(10,'210123456','Joana Rodrigues','joana.rodrigues@mail.pt','930123456','2026-10-01'),(11,'211234567','Miguel Teixeira','miguel.teixeira@mail.pt','931234567','2026-11-20'),(12,'212345678','Emma Schneider','emma.schneider@mail.de','+4915112345678','2026-12-01');
+INSERT INTO `inquilino` VALUES (1,'201234567','Rui Miguel Santos','rui.santos@mail.pt','921234567','2025-08-05'),(2,'202345678','Beatriz Lopes','beatriz.lopes@mail.pt','922345678','2025-08-10'),(3,'203456789','Tiago Almeida','tiago.almeida@mail.pt','923456789','2026-11-20'),(4,'204567890','Inês Carvalho','ines.carvalho@mail.pt','924567890','2026-05-02'),(5,'205678901','Diogo Ferreira','diogo.ferreira@mail.pt','925678901','2026-04-15'),(6,'206789012','Mariana Ribeiro','mariana.ribeiro@mail.pt','926789012','2026-07-18');
 /*!40000 ALTER TABLE `inquilino` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -411,7 +411,7 @@ CREATE TABLE `obrigacao` (
   CONSTRAINT `fk_obrigacao_contrato` FOREIGN KEY (`id_contrato`) REFERENCES `contrato` (`id_contrato`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `ck_obrigacao_tipo` CHECK ((`tipo` in (_utf8mb4'Renda',_utf8mb4'Caução',_utf8mb4'Outro'))),
   CONSTRAINT `ck_obrigacao_valor` CHECK ((`valor_devido` > 0))
-) ENGINE=InnoDB AUTO_INCREMENT=98 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -420,7 +420,7 @@ CREATE TABLE `obrigacao` (
 
 LOCK TABLES `obrigacao` WRITE;
 /*!40000 ALTER TABLE `obrigacao` DISABLE KEYS */;
-INSERT INTO `obrigacao` VALUES (1,1,'Caução','2025-02-01',850.00),(2,1,'Renda','2025-02-01',850.00),(3,1,'Renda','2025-03-01',850.00),(4,1,'Renda','2025-04-01',850.00),(5,1,'Renda','2025-05-01',850.00),(6,1,'Renda','2025-06-01',850.00),(7,1,'Renda','2025-07-01',850.00),(8,1,'Renda','2025-08-01',850.00),(9,1,'Renda','2025-09-01',850.00),(10,1,'Renda','2025-10-01',850.00),(11,1,'Renda','2025-11-01',850.00),(12,1,'Renda','2025-12-01',850.00),(13,1,'Renda','2026-01-01',850.00),(14,2,'Caução','2025-03-01',650.00),(15,2,'Renda','2025-03-01',650.00),(16,2,'Renda','2025-04-01',650.00),(17,2,'Renda','2025-05-01',650.00),(18,2,'Renda','2025-06-01',650.00),(19,2,'Renda','2025-07-01',650.00),(20,2,'Renda','2025-08-01',650.00),(21,3,'Caução','2025-10-01',700.00),(22,3,'Renda','2025-10-01',700.00),(23,3,'Renda','2025-11-01',700.00),(24,3,'Renda','2025-12-01',700.00),(25,3,'Renda','2026-01-01',700.00),(26,3,'Renda','2026-02-01',700.00),(27,3,'Renda','2026-03-01',700.00),(28,3,'Renda','2026-04-01',700.00),(29,3,'Renda','2026-05-01',700.00),(30,3,'Renda','2026-06-01',700.00),(31,3,'Renda','2026-07-01',700.00),(32,3,'Renda','2026-08-01',700.00),(33,3,'Renda','2026-09-01',700.00),(34,4,'Caução','2026-01-01',1300.00),(35,4,'Renda','2026-01-01',1300.00),(36,4,'Renda','2026-02-01',1300.00),(37,4,'Renda','2026-03-01',1300.00),(38,4,'Renda','2026-04-01',1300.00),(39,4,'Renda','2026-05-01',1300.00),(40,4,'Renda','2026-06-01',1300.00),(41,4,'Renda','2026-07-01',1300.00),(42,4,'Renda','2026-08-01',1300.00),(43,4,'Renda','2026-09-01',1300.00),(44,4,'Renda','2026-10-01',1300.00),(45,4,'Renda','2026-11-01',1300.00),(46,4,'Renda','2026-12-01',1300.00),(47,5,'Caução','2026-06-01',550.00),(48,5,'Renda','2026-06-01',550.00),(49,5,'Renda','2026-07-01',550.00),(50,5,'Renda','2026-08-01',550.00),(51,5,'Renda','2026-09-01',550.00),(52,5,'Renda','2026-10-01',550.00),(53,5,'Renda','2026-11-01',550.00),(54,5,'Renda','2026-12-01',550.00),(55,5,'Renda','2027-01-01',550.00),(56,5,'Renda','2027-02-01',550.00),(57,5,'Renda','2027-03-01',550.00),(58,5,'Renda','2027-04-01',550.00),(59,5,'Renda','2027-05-01',550.00),(60,6,'Caução','2025-09-01',1750.00),(61,6,'Renda','2025-09-01',1750.00),(62,6,'Renda','2025-10-01',1750.00),(63,6,'Renda','2025-11-01',1750.00),(64,6,'Renda','2025-12-01',1750.00),(65,6,'Renda','2026-01-01',1750.00),(66,6,'Renda','2026-02-01',1750.00),(67,7,'Caução','2026-09-15',800.00),(68,7,'Renda','2026-09-15',800.00),(69,7,'Renda','2026-10-15',800.00),(70,7,'Renda','2026-11-15',800.00),(71,7,'Renda','2026-12-15',800.00),(72,7,'Renda','2027-01-15',800.00),(73,7,'Renda','2027-02-15',800.00),(74,7,'Renda','2027-03-15',800.00),(75,7,'Renda','2027-04-15',800.00),(76,7,'Renda','2027-05-15',800.00),(77,7,'Renda','2027-06-15',800.00),(78,7,'Renda','2027-07-15',800.00),(79,7,'Renda','2027-08-15',800.00),(80,1,'Renda','2026-02-01',900.00),(81,1,'Renda','2026-03-01',900.00),(82,1,'Renda','2026-04-01',900.00),(83,1,'Renda','2026-05-01',900.00),(84,1,'Renda','2026-06-01',900.00),(85,1,'Renda','2026-07-01',900.00),(86,1,'Renda','2026-08-01',900.00),(87,1,'Renda','2026-09-01',900.00),(88,1,'Renda','2026-10-01',900.00),(89,1,'Renda','2026-11-01',900.00),(90,1,'Renda','2026-12-01',900.00),(91,1,'Renda','2027-01-01',900.00),(92,6,'Renda','2026-03-01',1800.00),(93,6,'Renda','2026-04-01',1800.00),(94,6,'Renda','2026-05-01',1800.00),(95,6,'Renda','2026-06-01',1800.00),(96,6,'Renda','2026-07-01',1800.00),(97,6,'Renda','2026-08-01',1800.00);
+INSERT INTO `obrigacao` VALUES (1,1,'Caução','2026-01-01',900.00),(2,1,'Renda','2026-01-01',900.00),(3,1,'Renda','2026-02-01',900.00),(4,1,'Renda','2026-03-01',900.00),(5,1,'Renda','2026-04-01',900.00),(6,1,'Renda','2026-05-01',900.00),(7,1,'Renda','2026-06-01',900.00),(8,2,'Caução','2025-09-01',650.00),(9,2,'Renda','2025-09-01',650.00),(10,2,'Renda','2025-10-01',650.00),(11,2,'Renda','2025-11-01',650.00),(12,2,'Renda','2025-12-01',650.00),(13,2,'Renda','2026-01-01',650.00),(14,2,'Renda','2026-02-01',650.00),(15,3,'Caução','2026-07-01',1300.00),(16,3,'Renda','2026-07-01',1300.00),(17,3,'Renda','2026-08-01',1300.00),(18,3,'Renda','2026-09-01',1300.00),(19,3,'Renda','2026-10-01',1300.00),(20,3,'Renda','2026-11-01',1300.00),(21,3,'Renda','2026-12-01',1300.00),(22,4,'Caução','2026-09-01',550.00),(23,4,'Renda','2026-09-01',550.00),(24,4,'Renda','2026-10-01',550.00),(25,4,'Renda','2026-11-01',550.00),(26,4,'Renda','2026-12-01',550.00),(27,4,'Renda','2027-01-01',550.00),(28,4,'Renda','2027-02-01',550.00),(29,1,'Renda','2026-07-01',950.00),(30,1,'Renda','2026-08-01',950.00),(31,1,'Renda','2026-09-01',950.00),(32,1,'Renda','2026-10-01',950.00),(33,1,'Renda','2026-11-01',950.00),(34,1,'Renda','2026-12-01',950.00);
 /*!40000 ALTER TABLE `obrigacao` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -443,7 +443,7 @@ CREATE TABLE `pagamento` (
   CONSTRAINT `fk_pagamento_inquilino` FOREIGN KEY (`id_inquilino`) REFERENCES `inquilino` (`id_inquilino`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `ck_pagamento_metodo` CHECK ((`metodo` in (_utf8mb4'Transferência',_utf8mb4'MB Way',_utf8mb4'Numerário',_utf8mb4'Cartão'))),
   CONSTRAINT `ck_pagamento_valor` CHECK ((`valor` > 0))
-) ENGINE=InnoDB AUTO_INCREMENT=82 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -452,7 +452,7 @@ CREATE TABLE `pagamento` (
 
 LOCK TABLES `pagamento` WRITE;
 /*!40000 ALTER TABLE `pagamento` DISABLE KEYS */;
-INSERT INTO `pagamento` VALUES (1,1,'2025-02-04',850.00,'MB Way'),(2,1,'2025-02-04',850.00,'Numerário'),(3,1,'2025-03-04',850.00,'Cartão'),(4,2,'2025-03-04',650.00,'Transferência'),(5,2,'2025-03-04',650.00,'MB Way'),(6,1,'2025-04-04',850.00,'Numerário'),(7,2,'2025-04-04',650.00,'Cartão'),(8,1,'2025-05-04',850.00,'Transferência'),(9,2,'2025-05-04',650.00,'MB Way'),(10,1,'2025-06-04',850.00,'Numerário'),(11,2,'2025-06-04',650.00,'Cartão'),(12,1,'2025-07-04',850.00,'Transferência'),(13,2,'2025-07-04',650.00,'MB Way'),(14,1,'2025-08-04',850.00,'Numerário'),(15,2,'2025-08-04',650.00,'Cartão'),(16,1,'2025-09-04',850.00,'Transferência'),(17,7,'2025-09-04',1750.00,'MB Way'),(18,7,'2025-09-04',1750.00,'Numerário'),(19,1,'2025-10-04',850.00,'Cartão'),(20,3,'2025-10-04',700.00,'Transferência'),(21,3,'2025-10-04',700.00,'MB Way'),(22,7,'2025-10-04',1750.00,'Numerário'),(23,1,'2025-11-04',850.00,'Cartão'),(24,3,'2025-11-04',700.00,'Transferência'),(25,7,'2025-11-04',1750.00,'MB Way'),(26,1,'2025-12-04',850.00,'Numerário'),(27,3,'2025-12-04',700.00,'Cartão'),(28,7,'2025-12-04',1750.00,'Transferência'),(29,1,'2026-01-04',850.00,'MB Way'),(30,3,'2026-01-04',700.00,'Numerário'),(31,4,'2026-01-04',1300.00,'Cartão'),(32,4,'2026-01-04',1300.00,'Transferência'),(33,7,'2026-01-04',1750.00,'MB Way'),(34,3,'2026-02-04',700.00,'Numerário'),(35,4,'2026-02-04',1300.00,'Cartão'),(36,7,'2026-02-04',1750.00,'Transferência'),(37,1,'2026-02-04',900.00,'MB Way'),(38,3,'2026-03-04',700.00,'Numerário'),(39,4,'2026-03-04',1300.00,'Cartão'),(40,1,'2026-03-04',900.00,'Transferência'),(41,7,'2026-03-04',1800.00,'MB Way'),(42,3,'2026-04-04',700.00,'Numerário'),(43,4,'2026-04-04',1300.00,'Cartão'),(44,1,'2026-04-04',900.00,'Transferência'),(45,7,'2026-04-04',1800.00,'MB Way'),(46,3,'2026-05-04',700.00,'Numerário'),(47,4,'2026-05-04',1300.00,'Cartão'),(48,1,'2026-05-04',900.00,'Transferência'),(49,7,'2026-05-04',1800.00,'MB Way'),(50,3,'2026-06-04',700.00,'Numerário'),(51,4,'2026-06-04',1300.00,'Cartão'),(52,6,'2026-06-04',550.00,'Transferência'),(53,6,'2026-06-04',550.00,'MB Way'),(54,1,'2026-06-04',900.00,'Numerário'),(55,7,'2026-06-04',1800.00,'Cartão'),(56,3,'2026-07-04',700.00,'Transferência'),(57,4,'2026-07-04',1300.00,'MB Way'),(58,6,'2026-07-04',550.00,'Numerário'),(59,1,'2026-07-04',900.00,'Cartão'),(60,7,'2026-07-04',1800.00,'Transferência'),(61,3,'2026-08-04',700.00,'MB Way'),(62,4,'2026-08-04',1300.00,'Numerário'),(63,6,'2026-08-04',550.00,'Cartão'),(64,1,'2026-08-04',900.00,'Transferência'),(65,7,'2026-08-04',1800.00,'MB Way'),(66,3,'2026-09-04',700.00,'Numerário'),(67,4,'2026-09-04',1300.00,'Cartão'),(68,6,'2026-09-04',550.00,'Transferência'),(69,1,'2026-09-04',900.00,'MB Way'),(70,8,'2026-09-18',800.00,'Numerário'),(71,8,'2026-09-18',800.00,'Cartão'),(72,4,'2026-10-04',1300.00,'Transferência'),(73,6,'2026-10-04',300.00,'MB Way'),(74,1,'2026-10-04',900.00,'Numerário'),(75,8,'2026-10-18',800.00,'Cartão'),(76,4,'2026-11-04',1300.00,'Transferência'),(77,1,'2026-11-04',900.00,'Numerário'),(78,8,'2026-11-18',800.00,'Cartão'),(79,4,'2026-12-04',1300.00,'Transferência'),(80,1,'2026-12-04',900.00,'Numerário'),(81,8,'2026-12-10',1600.00,'Transferência');
+INSERT INTO `pagamento` VALUES (1,1,'2026-01-04',1800.00,'MB Way'),(2,1,'2026-02-04',900.00,'Numerário'),(3,1,'2026-03-04',900.00,'Cartão'),(4,1,'2026-04-04',900.00,'Transferência'),(5,1,'2026-05-04',900.00,'MB Way'),(6,1,'2026-06-04',900.00,'Numerário'),(7,1,'2026-07-04',950.00,'Cartão'),(8,1,'2026-08-04',950.00,'Transferência'),(9,1,'2026-09-04',950.00,'MB Way'),(10,1,'2026-10-04',950.00,'Numerário'),(11,1,'2026-11-04',950.00,'Cartão'),(12,1,'2026-12-04',950.00,'Transferência'),(13,2,'2025-09-04',1300.00,'MB Way'),(14,2,'2025-10-04',650.00,'Numerário'),(15,2,'2025-11-04',650.00,'Cartão'),(16,2,'2025-12-04',650.00,'Transferência'),(17,2,'2026-01-04',650.00,'MB Way'),(18,2,'2026-02-04',650.00,'Numerário'),(19,4,'2026-07-04',2600.00,'Cartão'),(20,4,'2026-08-04',1300.00,'Transferência'),(21,4,'2026-09-04',1300.00,'MB Way'),(22,4,'2026-10-04',1300.00,'Numerário'),(23,4,'2026-11-04',1300.00,'Cartão'),(24,4,'2026-12-04',1300.00,'Transferência'),(25,6,'2026-09-04',1100.00,'MB Way'),(26,6,'2026-10-04',300.00,'Numerário');
 /*!40000 ALTER TABLE `pagamento` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -475,7 +475,7 @@ CREATE TABLE `proprietario` (
   UNIQUE KEY `uq_proprietario_email` (`email`),
   CONSTRAINT `ck_proprietario_email` CHECK ((`email` like _utf8mb4'%_@_%._%')),
   CONSTRAINT `ck_proprietario_nif` CHECK (regexp_like(`nif`,_utf8mb4'^[0-9]{9}$'))
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -484,7 +484,7 @@ CREATE TABLE `proprietario` (
 
 LOCK TABLES `proprietario` WRITE;
 /*!40000 ALTER TABLE `proprietario` DISABLE KEYS */;
-INSERT INTO `proprietario` VALUES (1,'213456789','Maria Fernanda Costa','maria.costa@mail.pt','912345678','2024-05-10'),(2,'224567890','João Pedro Martins','jp.martins@mail.pt','913456789','2024-05-22'),(3,'235678901','Ana Rita Gonçalves','ana.goncalves@mail.pt','914567890','2024-06-03'),(4,'246789012','Carlos Alberto Mendes','carlos.mendes@mail.pt','915678901','2024-07-15'),(5,'257890123','Algarve Rentals, Lda.','geral@algarverentals.pt','289123456','2024-09-01'),(6,'268901234','Sofia Isabel Pires','sofia.pires@mail.pt','916789012','2025-01-20');
+INSERT INTO `proprietario` VALUES (1,'213456789','Maria Fernanda Costa','maria.costa@mail.pt','912345678','2024-05-10'),(2,'224567890','João Pedro Martins','jp.martins@mail.pt','913456789','2024-05-22'),(3,'235678901','Ana Rita Gonçalves','ana.goncalves@mail.pt','914567890','2024-06-03'),(4,'257890123','Algarve Rentals, Lda.','geral@algarverentals.pt','289123456','2024-09-01');
 /*!40000 ALTER TABLE `proprietario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -515,7 +515,7 @@ CREATE TABLE `renovacao_contrato` (
 
 LOCK TABLES `renovacao_contrato` WRITE;
 /*!40000 ALTER TABLE `renovacao_contrato` DISABLE KEYS */;
-INSERT INTO `renovacao_contrato` VALUES (1,1,'2026-02-01','2027-02-01',900.00),(6,1,'2026-03-01','2026-09-01',1800.00);
+INSERT INTO `renovacao_contrato` VALUES (1,1,'2026-07-01','2027-01-01',950.00);
 /*!40000 ALTER TABLE `renovacao_contrato` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -544,7 +544,7 @@ CREATE TABLE `reserva` (
   CONSTRAINT `ck_reserva_estado` CHECK ((`estado_reserva` in (_utf8mb4'Pendente',_utf8mb4'Aceite',_utf8mb4'Rejeitada',_utf8mb4'Cancelada'))),
   CONSTRAINT `ck_reserva_pedido` CHECK ((`data_solicitacao` <= `data_check_in`)),
   CONSTRAINT `ck_reserva_preco` CHECK (((`preco_acordado` is null) or (`preco_acordado` > 0)))
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -553,7 +553,7 @@ CREATE TABLE `reserva` (
 
 LOCK TABLES `reserva` WRITE;
 /*!40000 ALTER TABLE `reserva` DISABLE KEYS */;
-INSERT INTO `reserva` VALUES (1,1,1,'2025-01-10','2025-02-01','2026-02-01',850.00,'Aceite'),(2,2,2,'2025-02-15','2025-03-01','2025-09-01',650.00,'Aceite'),(3,2,3,'2025-08-25','2025-10-01','2026-10-01',700.00,'Aceite'),(4,3,4,'2025-11-05','2026-01-01','2027-01-01',1300.00,'Aceite'),(5,4,6,'2026-04-20','2026-06-01','2027-06-01',550.00,'Aceite'),(6,5,7,'2025-08-01','2025-09-01','2026-03-01',1750.00,'Aceite'),(7,6,8,'2026-08-05','2026-09-15','2027-09-15',800.00,'Aceite'),(8,7,1,'2026-05-02','2026-07-01','2026-08-01',900.00,'Rejeitada'),(9,8,9,'2026-10-15','2027-01-01','2027-07-01',1000.00,'Pendente'),(10,9,10,'2026-10-02','2026-11-01','2026-12-01',950.00,'Cancelada'),(11,7,11,'2026-11-25','2027-02-01','2027-08-01',900.00,'Aceite'),(12,10,12,'2026-12-02','2027-03-01','2028-03-01',1600.00,'Pendente'),(13,1,5,'2025-11-03','2025-12-01','2026-01-01',850.00,'Rejeitada');
+INSERT INTO `reserva` VALUES (1,1,1,'2025-12-10','2026-01-01','2026-07-01',900.00,'Aceite'),(2,2,2,'2025-08-12','2025-09-01','2026-03-01',650.00,'Aceite'),(3,3,4,'2026-05-02','2026-07-01','2027-01-01',1300.00,'Aceite'),(4,4,6,'2026-07-18','2026-09-01','2027-03-01',550.00,'Aceite'),(5,5,3,'2026-11-20','2026-12-20','2027-01-10',1750.00,'Pendente'),(6,6,1,'2026-10-02','2026-11-01','2026-12-01',800.00,'Rejeitada'),(7,7,2,'2026-11-25','2027-02-01','2027-08-01',900.00,'Aceite'),(8,2,5,'2026-04-15','2026-05-01','2026-11-01',700.00,'Cancelada');
 /*!40000 ALTER TABLE `reserva` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
