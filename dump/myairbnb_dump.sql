@@ -44,7 +44,7 @@ CREATE TABLE `bloqueio_disponibilidade` (
   KEY `fk_bloqueio_imovel` (`id_imovel`),
   CONSTRAINT `fk_bloqueio_imovel` FOREIGN KEY (`id_imovel`) REFERENCES `imovel` (`id_imovel`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `ck_bloqueio_datas` CHECK ((`data_fim` >= `data_inicio`)),
-  CONSTRAINT `ck_bloqueio_motivo` CHECK ((`motivo` in (_utf8mb4'Manutenção',_utf8mb4'Uso do proprietário',_utf8mb4'Outro')))
+  CONSTRAINT `ck_bloqueio_motivo` CHECK ((`motivo` in ('Manutenção','Uso do proprietário','Outro')))
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -103,7 +103,7 @@ CREATE TABLE `contrato` (
   KEY `ix_contrato_estado` (`estado_contrato`),
   CONSTRAINT `fk_contrato_reserva` FOREIGN KEY (`id_reserva`) REFERENCES `reserva` (`id_reserva`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `ck_contrato_datas` CHECK ((`data_fim` > `data_inicio`)),
-  CONSTRAINT `ck_contrato_estado` CHECK ((`estado_contrato` in (_utf8mb4'Em vigor',_utf8mb4'Terminado',_utf8mb4'Cancelado'))),
+  CONSTRAINT `ck_contrato_estado` CHECK ((`estado_contrato` in ('Em vigor','Terminado','Cancelado'))),
   CONSTRAINT `ck_contrato_valor` CHECK ((`valor_acordado` > 0))
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -133,7 +133,7 @@ CREATE TABLE `contrato_inquilino` (
   KEY `fk_coinq_inquilino` (`id_inquilino`),
   CONSTRAINT `fk_coinq_contrato` FOREIGN KEY (`id_contrato`) REFERENCES `contrato` (`id_contrato`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_coinq_inquilino` FOREIGN KEY (`id_inquilino`) REFERENCES `inquilino` (`id_inquilino`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `ck_coinq_papel` CHECK ((`papel` in (_utf8mb4'Titular',_utf8mb4'Ocupante')))
+  CONSTRAINT `ck_coinq_papel` CHECK ((`papel` in ('Titular','Ocupante')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -200,10 +200,10 @@ CREATE TABLE `imovel` (
   KEY `ix_imovel_tipologia` (`tipologia`),
   KEY `ix_imovel_preco` (`preco_anunciado`),
   CONSTRAINT `fk_imovel_proprietario` FOREIGN KEY (`id_proprietario`) REFERENCES `proprietario` (`id_proprietario`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `ck_imovel_cp` CHECK (regexp_like(`codigo_postal`,_utf8mb4'^[0-9]{4}-[0-9]{3}$')),
-  CONSTRAINT `ck_imovel_estado` CHECK ((`estado` in (_utf8mb4'Disponível',_utf8mb4'Em manutenção',_utf8mb4'Inativo'))),
+  CONSTRAINT `ck_imovel_cp` CHECK ((`codigo_postal` REGEXP '^[0-9]{4}-[0-9]{3}$')),
+  CONSTRAINT `ck_imovel_estado` CHECK ((`estado` in ('Disponível','Em manutenção','Inativo'))),
   CONSTRAINT `ck_imovel_preco` CHECK ((`preco_anunciado` > 0)),
-  CONSTRAINT `ck_imovel_tipologia` CHECK ((`tipologia` in (_utf8mb4'T0',_utf8mb4'T1',_utf8mb4'T2',_utf8mb4'T3',_utf8mb4'T4',_utf8mb4'Vivenda')))
+  CONSTRAINT `ck_imovel_tipologia` CHECK ((`tipologia` in ('T0','T1','T2','T3','T4','Vivenda')))
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -377,8 +377,8 @@ CREATE TABLE `inquilino` (
   PRIMARY KEY (`id_inquilino`),
   UNIQUE KEY `uq_inquilino_nif` (`nif`),
   UNIQUE KEY `uq_inquilino_email` (`email`),
-  CONSTRAINT `ck_inquilino_email` CHECK ((`email` like _utf8mb4'%_@_%._%')),
-  CONSTRAINT `ck_inquilino_nif` CHECK (regexp_like(`nif`,_utf8mb4'^[0-9]{9}$'))
+  CONSTRAINT `ck_inquilino_email` CHECK ((`email` like '%_@_%._%')),
+  CONSTRAINT `ck_inquilino_nif` CHECK ((`nif` REGEXP '^[0-9]{9}$'))
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -409,7 +409,7 @@ CREATE TABLE `obrigacao` (
   KEY `fk_obrigacao_contrato` (`id_contrato`),
   KEY `ix_obrigacao_venc` (`data_vencimento`),
   CONSTRAINT `fk_obrigacao_contrato` FOREIGN KEY (`id_contrato`) REFERENCES `contrato` (`id_contrato`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `ck_obrigacao_tipo` CHECK ((`tipo` in (_utf8mb4'Renda',_utf8mb4'Caução',_utf8mb4'Outro'))),
+  CONSTRAINT `ck_obrigacao_tipo` CHECK ((`tipo` in ('Renda','Caução','Outro'))),
   CONSTRAINT `ck_obrigacao_valor` CHECK ((`valor_devido` > 0))
 ) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -441,7 +441,7 @@ CREATE TABLE `pagamento` (
   KEY `fk_pagamento_inquilino` (`id_inquilino`),
   KEY `ix_pagamento_data` (`data_pagamento`),
   CONSTRAINT `fk_pagamento_inquilino` FOREIGN KEY (`id_inquilino`) REFERENCES `inquilino` (`id_inquilino`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `ck_pagamento_metodo` CHECK ((`metodo` in (_utf8mb4'Transferência',_utf8mb4'MB Way',_utf8mb4'Numerário',_utf8mb4'Cartão'))),
+  CONSTRAINT `ck_pagamento_metodo` CHECK ((`metodo` in ('Transferência','MB Way','Numerário','Cartão'))),
   CONSTRAINT `ck_pagamento_valor` CHECK ((`valor` > 0))
 ) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -473,8 +473,8 @@ CREATE TABLE `proprietario` (
   PRIMARY KEY (`id_proprietario`),
   UNIQUE KEY `uq_proprietario_nif` (`nif`),
   UNIQUE KEY `uq_proprietario_email` (`email`),
-  CONSTRAINT `ck_proprietario_email` CHECK ((`email` like _utf8mb4'%_@_%._%')),
-  CONSTRAINT `ck_proprietario_nif` CHECK (regexp_like(`nif`,_utf8mb4'^[0-9]{9}$'))
+  CONSTRAINT `ck_proprietario_email` CHECK ((`email` like '%_@_%._%')),
+  CONSTRAINT `ck_proprietario_nif` CHECK ((`nif` REGEXP '^[0-9]{9}$'))
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -541,7 +541,7 @@ CREATE TABLE `reserva` (
   CONSTRAINT `fk_reserva_imovel` FOREIGN KEY (`id_imovel`) REFERENCES `imovel` (`id_imovel`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_reserva_inquilino` FOREIGN KEY (`id_inquilino`) REFERENCES `inquilino` (`id_inquilino`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `ck_reserva_datas` CHECK ((`data_check_out` > `data_check_in`)),
-  CONSTRAINT `ck_reserva_estado` CHECK ((`estado_reserva` in (_utf8mb4'Pendente',_utf8mb4'Aceite',_utf8mb4'Rejeitada',_utf8mb4'Cancelada'))),
+  CONSTRAINT `ck_reserva_estado` CHECK ((`estado_reserva` in ('Pendente','Aceite','Rejeitada','Cancelada'))),
   CONSTRAINT `ck_reserva_pedido` CHECK ((`data_solicitacao` <= `data_check_in`)),
   CONSTRAINT `ck_reserva_preco` CHECK (((`preco_acordado` is null) or (`preco_acordado` > 0)))
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
