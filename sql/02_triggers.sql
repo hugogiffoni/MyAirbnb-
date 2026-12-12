@@ -8,6 +8,44 @@ USE myairbnb;
 DELIMITER $$
 
 -- ---------------------------------------------------------------------
+-- 0. Funções auxiliares usadas pelos triggers
+-- ---------------------------------------------------------------------
+-- Data de fim atual de um contrato (considera a última renovação)
+DROP FUNCTION IF EXISTS fn_fim_contrato $$
+CREATE FUNCTION fn_fim_contrato(p_contrato INT UNSIGNED)
+RETURNS DATE
+READS SQL DATA
+BEGIN
+  RETURN COALESCE(
+    (SELECT MAX(data_fim) FROM renovacao_contrato WHERE id_contrato = p_contrato),
+    (SELECT data_fim FROM contrato WHERE id_contrato = p_contrato));
+END $$
+
+-- TRUE se o imóvel já estiver ocupado em algum dia de [p_inicio, p_fim[
+-- por uma reserva ativa (Pendente/Aceite) ou por um contrato não cancelado
+-- (incluindo os períodos de renovação). p_excluir = reserva a ignorar.
+DROP FUNCTION IF EXISTS fn_imovel_ocupado $$
+CREATE FUNCTION fn_imovel_ocupado(p_imovel INT UNSIGNED, p_inicio DATE, p_fim DATE,
+                                  p_excluir INT UNSIGNED)
+RETURNS BOOLEAN
+READS SQL DATA
+BEGIN
+  RETURN EXISTS (SELECT 1 FROM reserva r
+                  WHERE r.id_imovel = p_imovel
+                    AND r.id_reserva <> p_excluir
+                    AND r.estado_reserva IN ('Pendente','Aceite')
+                    AND p_inicio < r.data_check_out
+                    AND p_fim    > r.data_check_in)
+      OR EXISTS (SELECT 1 FROM contrato c
+                   JOIN reserva r ON r.id_reserva = c.id_reserva
+                  WHERE r.id_imovel = p_imovel
+                    AND r.id_reserva <> p_excluir
+                    AND c.estado_contrato <> 'Cancelado'
+                    AND p_inicio < fn_fim_contrato(c.id_contrato)
+                    AND p_fim    > c.data_inicio);
+END $$
+
+-- ---------------------------------------------------------------------
 -- 1. Histórico automático de preços (IMOVEL -> HISTORICO_PRECO)
 -- ---------------------------------------------------------------------
 -- Ao inserir um imóvel abre-se o primeiro período de preço.
@@ -63,13 +101,9 @@ BEGIN
   END IF;
 
   IF NEW.estado_reserva IN ('Pendente','Aceite') THEN
-    IF EXISTS (SELECT 1 FROM reserva r
-                WHERE r.id_imovel = NEW.id_imovel
-                  AND r.estado_reserva IN ('Pendente','Aceite')
-                  AND NEW.data_check_in  < r.data_check_out
-                  AND NEW.data_check_out > r.data_check_in) THEN
+    IF fn_imovel_ocupado(NEW.id_imovel, NEW.data_check_in, NEW.data_check_out, 0) THEN
       SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ativa deste imóvel.';
+        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ou contrato deste imóvel.';
     END IF;
     IF EXISTS (SELECT 1 FROM bloqueio_disponibilidade b
                 WHERE b.id_imovel = NEW.id_imovel
@@ -96,14 +130,9 @@ BEGIN
   END IF;
 
   IF NEW.estado_reserva IN ('Pendente','Aceite') THEN
-    IF EXISTS (SELECT 1 FROM reserva r
-                WHERE r.id_imovel = NEW.id_imovel
-                  AND r.id_reserva <> NEW.id_reserva
-                  AND r.estado_reserva IN ('Pendente','Aceite')
-                  AND NEW.data_check_in  < r.data_check_out
-                  AND NEW.data_check_out > r.data_check_in) THEN
+    IF fn_imovel_ocupado(NEW.id_imovel, NEW.data_check_in, NEW.data_check_out, NEW.id_reserva) THEN
       SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ativa deste imóvel.';
+        SET MESSAGE_TEXT = 'Sobreposição de datas com outra reserva ou contrato deste imóvel.';
     END IF;
     IF EXISTS (SELECT 1 FROM bloqueio_disponibilidade b
                 WHERE b.id_imovel = NEW.id_imovel
@@ -199,6 +228,15 @@ BEGIN
   IF NEW.data_inicio <> v_fim_anterior THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'A renovação tem de começar na data de fim do período anterior.';
+  END IF;
+
+  -- o novo período não pode colidir com reservas/contratos de outros inquilinos
+  IF fn_imovel_ocupado((SELECT r.id_imovel FROM contrato c JOIN reserva r ON r.id_reserva = c.id_reserva
+                         WHERE c.id_contrato = NEW.id_contrato),
+                       NEW.data_inicio, NEW.data_fim,
+                       (SELECT id_reserva FROM contrato WHERE id_contrato = NEW.id_contrato)) THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'O período da renovação colide com outra reserva ou contrato do imóvel.';
   END IF;
 
   IF (SELECT estado_contrato FROM contrato WHERE id_contrato = NEW.id_contrato) = 'Cancelado' THEN

@@ -7,18 +7,7 @@ USE myairbnb;
 
 DELIMITER $$
 
--- ---------------------------------------------------------------------
--- fn_fim_contrato: data de fim atual (considera a última renovação)
--- ---------------------------------------------------------------------
-DROP FUNCTION IF EXISTS fn_fim_contrato $$
-CREATE FUNCTION fn_fim_contrato(p_contrato INT UNSIGNED)
-RETURNS DATE
-READS SQL DATA
-BEGIN
-  RETURN COALESCE(
-    (SELECT MAX(data_fim) FROM renovacao_contrato WHERE id_contrato = p_contrato),
-    (SELECT data_fim FROM contrato WHERE id_contrato = p_contrato));
-END $$
+-- (fn_fim_contrato e fn_imovel_ocupado estão definidas em 02_triggers.sql)
 
 -- ---------------------------------------------------------------------
 -- sp_gerar_rendas: cria uma obrigação 'Renda' por mês no período
