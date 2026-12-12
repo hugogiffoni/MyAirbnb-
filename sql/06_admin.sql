@@ -33,10 +33,6 @@ GRANT PROCESS ON *.* TO 'myairbnb_backup'@'localhost';
 
 FLUSH PRIVILEGES;
 
--- MySQL 8.0.20+: o mysqldump só exporta procedimentos/funções com SHOW_ROUTINE.
--- (Em MariaDB/XAMPP esta linha dá erro e pode ser ignorada; aí usar:
---  GRANT SELECT ON mysql.proc TO 'myairbnb_backup'@'localhost';)
-GRANT SHOW_ROUTINE ON *.* TO 'myairbnb_backup'@'localhost';
 
--- Verificação:
--- SHOW GRANTS FOR 'myairbnb_app'@'localhost';
+-- MySQL 8.0.20+ (não MariaDB/XAMPP): correr também 06b_admin_mysql8.sql para o
+-- utilizador de backup poder exportar procedimentos e funções.

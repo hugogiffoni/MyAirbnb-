@@ -15,6 +15,7 @@ sql/        Scripts SQL, a executar por ordem numérica
   04_views.sql       Vistas (imóveis disponíveis, estado das obrigações, extratos, ...)
   05_dados.sql       Povoamento com dados de teste
   06_admin.sql       Utilizadores e permissões MySQL
+  06b_admin_mysql8.sql  Permissão SHOW_ROUTINE para backups (só MySQL 8, não MariaDB)
   07_consultas.sql   Consultas de exemplo (filtros e estatísticas)
 dump/       Dump completo da BD (estrutura + dados + triggers + rotinas + eventos)
 app/        Aplicação web em PHP
