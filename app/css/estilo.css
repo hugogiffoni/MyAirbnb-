@@ -82,6 +82,6 @@ dl.ficha dd { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .chips label { display: flex; gap: 6px; align-items: center; }
 
-.barra { display: flex; align-items: center; gap: 8px; }
+.barra { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .barra .b { height: 16px; background: var(--cor); border-radius: 4px; min-width: 2px; }
 .barra .b.cinza { background: #9ca3af; }

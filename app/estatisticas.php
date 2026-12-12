@@ -44,7 +44,7 @@ function barras(array $dados, string $rotulo, string $valor, bool $euros = false
     $max = max(array_map(fn($d) => (float)$d[$valor], $dados) ?: [1]) ?: 1;
     echo '<table>';
     foreach ($dados as $d) {
-        $pct = round(100 * $d[$valor] / $max);
+        $pct = round(70 * $d[$valor] / $max);
         $txt = $euros ? eur($d[$valor]) : h($d[$valor]) . $sufixo;
         echo '<tr><td style="width:40%">' . h($d[$rotulo]) . '</td><td><div class="barra"><div class="b" style="width:'
            . $pct . '%"></div>' . $txt . '</div></td></tr>';
@@ -91,7 +91,7 @@ cabecalho('Estatísticas', 'estatisticas.php');
       <?php $max = max(array_map(fn($m) => (float)$m['total'], $por_mes) ?: [1]);
       foreach ($por_mes as $m): ?>
       <tr><td><?= h($m['mes']) ?></td><td class="num"><?= eur($faturado_mes[$m['mes']] ?? 0) ?></td>
-          <td><div class="barra"><div class="b" style="width:<?= round(100 * $m['total'] / $max) ?>%"></div><?= eur($m['total']) ?> <small>(<?= $m['n'] ?>)</small></div></td></tr>
+          <td><div class="barra"><div class="b" style="width:<?= round(60 * $m['total'] / $max) ?>%"></div><?= eur($m['total']) ?> <small>(<?= $m['n'] ?>)</small></div></td></tr>
       <?php endforeach; ?>
     </table>
   </div>
