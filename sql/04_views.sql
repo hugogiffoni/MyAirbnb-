@@ -3,6 +3,7 @@
 -- O estado das obrigações e os saldos são calculados (não guardados),
 -- o que mantém o esquema na 3.ª Forma Normal.
 -- =====================================================================
+SET NAMES utf8mb4;
 USE myairbnb;
 
 -- ---------------------------------------------------------------------

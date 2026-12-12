@@ -5,6 +5,8 @@
 -- (Sintaxe compatível com MySQL 8 e MariaDB/XAMPP.)
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 DROP USER IF EXISTS 'myairbnb_admin'@'localhost';
 DROP USER IF EXISTS 'myairbnb_app'@'localhost';
 DROP USER IF EXISTS 'myairbnb_consulta'@'localhost';

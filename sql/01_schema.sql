@@ -6,6 +6,7 @@
 -- também compatível com MariaDB 10.4+ (XAMPP).
 -- =====================================================================
 
+SET NAMES utf8mb4;
 DROP DATABASE IF EXISTS myairbnb;
 CREATE DATABASE myairbnb
   CHARACTER SET utf8mb4

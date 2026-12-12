@@ -3,6 +3,7 @@
 -- Os erros usam SQLSTATE '45000' com mensagens em português, que a
 -- aplicação PHP mostra diretamente ao utilizador.
 -- =====================================================================
+SET NAMES utf8mb4;
 USE myairbnb;
 
 DELIMITER $$

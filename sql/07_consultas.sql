@@ -3,6 +3,7 @@
 -- estatísticas pedidas na proposta). As mesmas consultas são usadas,
 -- parametrizadas, na aplicação PHP.
 -- =====================================================================
+SET NAMES utf8mb4;
 USE myairbnb;
 
 -- 1. Imóveis por tipologia, intervalo de preço e comodidade
