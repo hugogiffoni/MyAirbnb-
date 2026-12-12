@@ -9,7 +9,6 @@ $id = int_param('id');
 $aqui = 'imovel.php?id=' . $id;
 
 if (e_post() && $id) {
-    csrf_verificar();
     try {
         switch (param('acao')) {
             case 'preco':
@@ -75,7 +74,7 @@ cabecalho($i['titulo'], 'imoveis.php');
     </dl>
     <h2>Alterar preço / estado</h2>
     <form method="post" class="filtros">
-      <?= csrf_campo() ?><input type="hidden" name="acao" value="preco">
+      <input type="hidden" name="acao" value="preco">
       <label>Preço (€/mês)<input type="number" step="0.01" min="0.01" name="preco_anunciado" value="<?= h($i['preco_anunciado']) ?>" required></label>
       <label>Estado<select name="estado"><?= opcoes(kv(ESTADOS_IMOVEL), $i['estado'], false) ?></select></label>
       <button>Guardar</button>
@@ -85,7 +84,7 @@ cabecalho($i['titulo'], 'imoveis.php');
   <div class="painel">
     <h2>Comodidades</h2>
     <form method="post">
-      <?= csrf_campo() ?><input type="hidden" name="acao" value="comodidades">
+      <input type="hidden" name="acao" value="comodidades">
       <div class="chips">
         <?php foreach ($todas as $c): ?>
           <label><input type="checkbox" name="comodidades[]" value="<?= $c['id_comodidade'] ?>" <?= $c['tem'] ? 'checked' : '' ?>> <?= h($c['designacao']) ?></label>
@@ -106,7 +105,7 @@ cabecalho($i['titulo'], 'imoveis.php');
 
 <h2>Bloqueios de disponibilidade</h2>
 <form method="post" class="filtros">
-  <?= csrf_campo() ?><input type="hidden" name="acao" value="bloquear">
+  <input type="hidden" name="acao" value="bloquear">
   <label>Início<input type="date" name="data_inicio" required></label>
   <label>Fim<input type="date" name="data_fim" required></label>
   <label>Motivo<select name="motivo"><?= opcoes(kv(MOTIVOS), null, false) ?></select></label>
@@ -119,7 +118,7 @@ cabecalho($i['titulo'], 'imoveis.php');
   <?php foreach ($bloqueios as $b): ?>
   <tr><td><?= data_pt($b['data_inicio']) ?></td><td><?= data_pt($b['data_fim']) ?></td><td><?= h($b['motivo']) ?></td>
       <td><?= h($b['observacoes']) ?></td>
-      <td><form method="post" class="inline" data-confirmar="Remover este bloqueio?"><?= csrf_campo() ?>
+      <td><form method="post" class="inline" data-confirmar="Remover este bloqueio?">
           <input type="hidden" name="acao" value="desbloquear"><input type="hidden" name="id_bloqueio" value="<?= $b['id_bloqueio'] ?>">
           <button class="link perigo">remover</button></form></td></tr>
   <?php endforeach; ?>

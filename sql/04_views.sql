@@ -44,8 +44,9 @@ SELECT id_imovel, titulo, localidade, tipologia, preco_anunciado, proprietario, 
 CREATE OR REPLACE VIEW v_reservas AS
 SELECT r.id_reserva, r.data_solicitacao, r.data_check_in, r.data_check_out,
        DATEDIFF(r.data_check_out, r.data_check_in) AS noites,
-       r.preco_acordado,
-       ROUND(r.preco_acordado * DATEDIFF(r.data_check_out, r.data_check_in) / 30, 2) AS custo_total,
+       COALESCE(r.preco_acordado, i.preco_anunciado) AS preco_acordado,
+       ROUND(COALESCE(r.preco_acordado, i.preco_anunciado)
+             * DATEDIFF(r.data_check_out, r.data_check_in) / 30, 2) AS custo_total,
        r.estado_reserva,
        i.id_imovel, i.titulo AS imovel, i.tipologia,
        q.id_inquilino, q.nome AS inquilino,

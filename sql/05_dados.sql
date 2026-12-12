@@ -151,27 +151,29 @@ INSERT INTO contrato_inquilino (id_contrato, id_inquilino, papel) VALUES
 CALL sp_renovar_contrato(@c1, '2027-02-01', 900.00);
 CALL sp_renovar_contrato(@c6, '2026-09-01', 1800.00);
 
--- Termina os contratos cuja vigência já acabou
-CALL sp_atualizar_estados();
+-- Contratos cuja vigência (incluindo renovações) já acabou
+UPDATE contrato SET estado_contrato = 'Terminado'
+ WHERE fn_fim_contrato(id_contrato) < CURRENT_DATE;
 
 -- ---------------------------------------------------------------------
--- Pagamentos: cada titular paga as obrigações vencidas até 12/12/2026,
--- 3 dias depois do vencimento, exceto o contrato 5 (rendas em atraso a
--- partir de outubro, com um pagamento parcial).
+-- Pagamentos: cada titular paga cada obrigação vencida até 12/12/2026,
+-- 3 dias depois do vencimento, e o pagamento é imputado a essa
+-- obrigação. Exceção: contrato 5 (rendas em atraso a partir de outubro,
+-- com um pagamento parcial de 300 €).
 -- ---------------------------------------------------------------------
 DELIMITER $$
 DROP PROCEDURE IF EXISTS tmp_povoar_pagamentos $$
 CREATE PROCEDURE tmp_povoar_pagamentos()
 BEGIN
   DECLARE v_fim BOOL DEFAULT FALSE;
+  DECLARE v_obr INT UNSIGNED;
   DECLARE v_inq INT UNSIGNED;
   DECLARE v_venc DATE;
   DECLARE v_valor DECIMAL(10,2);
   DECLARE v_contrato INT UNSIGNED;
   DECLARE v_n INT DEFAULT 0;
-  DECLARE v_pag INT UNSIGNED;
   DECLARE cur CURSOR FOR
-    SELECT ci.id_inquilino, o.data_vencimento, o.valor_devido, o.id_contrato
+    SELECT o.id_obrigacao, ci.id_inquilino, o.data_vencimento, o.valor_devido, o.id_contrato
       FROM obrigacao o
       JOIN contrato_inquilino ci ON ci.id_contrato = o.id_contrato AND ci.papel = 'Titular'
      WHERE o.data_vencimento <= '2026-12-12'
@@ -180,17 +182,21 @@ BEGIN
 
   OPEN cur;
   ciclo: LOOP
-    FETCH cur INTO v_inq, v_venc, v_valor, v_contrato;
+    FETCH cur INTO v_obr, v_inq, v_venc, v_valor, v_contrato;
     IF v_fim THEN LEAVE ciclo; END IF;
     SET v_n = v_n + 1;
     IF v_contrato = 5 AND v_venc >= '2026-10-01' THEN
       IF v_venc = '2026-10-01' THEN
-        CALL sp_registar_pagamento(v_inq, '2026-10-20', 300.00, 'MB Way', v_pag);
+        SET v_valor = 300.00;             -- pagamento parcial
+      ELSE
+        ITERATE ciclo;                    -- renda por pagar
       END IF;
-      ITERATE ciclo;
     END IF;
-    CALL sp_registar_pagamento(v_inq, v_venc + INTERVAL 3 DAY, v_valor,
-         ELT(1 + v_n MOD 4, 'Transferência', 'MB Way', 'Numerário', 'Cartão'), v_pag);
+    INSERT INTO pagamento (id_inquilino, data_pagamento, valor, metodo)
+    VALUES (v_inq, v_venc + INTERVAL 3 DAY, v_valor,
+            ELT(1 + v_n MOD 4, 'Transferência', 'MB Way', 'Numerário', 'Cartão'));
+    INSERT INTO imputacao_pagamento (id_pagamento, id_obrigacao, valor_imputado)
+    VALUES (LAST_INSERT_ID(), v_obr, v_valor);
   END LOOP;
   CLOSE cur;
 END $$
@@ -199,6 +205,13 @@ DELIMITER ;
 CALL tmp_povoar_pagamentos();
 DROP PROCEDURE tmp_povoar_pagamentos;
 
--- Uma transferência adiantada da titular do contrato 7 que liquida duas
--- rendas de uma só vez (um pagamento -> várias obrigações, relação M:N)
-CALL sp_registar_pagamento(8, '2026-12-10', 1600.00, 'Transferência', @p);
+-- Uma transferência da titular do contrato 7 que paga duas rendas de uma
+-- só vez (um pagamento -> várias obrigações, relação M:N)
+INSERT INTO pagamento (id_inquilino, data_pagamento, valor, metodo)
+VALUES (8, '2026-12-10', 1600.00, 'Transferência');
+SET @p = LAST_INSERT_ID();
+INSERT INTO imputacao_pagamento (id_pagamento, id_obrigacao, valor_imputado)
+SELECT @p, id_obrigacao, 800.00
+  FROM obrigacao
+ WHERE id_contrato = @c7 AND tipo = 'Renda' AND data_vencimento > '2026-12-12'
+ ORDER BY data_vencimento LIMIT 2;

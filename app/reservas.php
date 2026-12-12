@@ -6,7 +6,6 @@
 require_once __DIR__ . '/inc/layout.php';
 
 if (e_post()) {
-    csrf_verificar();
     $id = int_param('id_reserva');
     try {
         switch (param('acao')) {
@@ -59,9 +58,9 @@ cabecalho('Reservas', 'reservas.php');
 <div class="painel">
   <h2>Nova reserva</h2>
   <form method="post" class="form" style="border:none;padding:0">
-    <?= csrf_campo() ?><input type="hidden" name="acao" value="nova">
+    <input type="hidden" name="acao" value="nova">
     <label>Imóvel *
-      <select name="id_imovel" id="id_imovel" required>
+      <select name="id_imovel" required>
         <option value="">— escolher —</option>
         <?php foreach ($imoveis as $i): ?>
           <option value="<?= $i['id_imovel'] ?>" data-preco="<?= h($i['preco_anunciado']) ?>" <?= $i['estado'] !== 'Disponível' ? 'disabled' : '' ?>>
@@ -69,12 +68,12 @@ cabecalho('Reservas', 'reservas.php');
         <?php endforeach; ?>
       </select></label>
     <label>Inquilino *<select name="id_inquilino" required><?= opcoes($inquilinos, null, true, '— escolher —') ?></select></label>
-    <label>Check-in *<input type="date" name="data_check_in" id="check_in" required></label>
-    <label>Check-out *<input type="date" name="data_check_out" id="check_out" required></label>
-    <label>Preço acordado (€/mês)<input type="number" step="0.01" min="0.01" name="preco_acordado" id="preco_acordado" placeholder="vazio = preço anunciado"></label>
+    <label>Check-in *<input type="date" name="data_check_in" required></label>
+    <label>Check-out *<input type="date" name="data_check_out" required></label>
+    <label>Preço acordado (€/mês)<input type="number" step="0.01" min="0.01" name="preco_acordado" placeholder="vazio = preço anunciado"></label>
     <label>Estado inicial<select name="estado_reserva"><?= opcoes(kv(['Pendente', 'Aceite']), 'Pendente', false) ?></select></label>
-    <div class="largo">Custo total estimado: <b id="custo_estimado">—</b>
-      <small class="sub">(a sobreposição com outras reservas, contratos ou bloqueios é validada por trigger)</small></div>
+    <div class="largo"><small class="sub">O custo total é calculado na listagem. A sobreposição com outras reservas
+      ou com bloqueios é validada por trigger.</small></div>
     <div class="acoes"><button>Registar reserva</button></div>
   </form>
 </div>
@@ -111,13 +110,13 @@ cabecalho('Reservas', 'reservas.php');
             if ($r['estado_reserva'] === 'Pendente') { $botoes = ['Aceite' => 'Aceitar', 'Rejeitada' => 'Rejeitar', 'Cancelada' => 'Cancelar']; }
             if ($r['estado_reserva'] === 'Aceite')   { $botoes = ['Cancelada' => 'Cancelar']; }
             foreach ($botoes as $estado => $txt): ?>
-            <form method="post" class="inline"><?= csrf_campo() ?>
+            <form method="post" class="inline">
               <input type="hidden" name="acao" value="estado"><input type="hidden" name="id_reserva" value="<?= $r['id_reserva'] ?>">
               <input type="hidden" name="estado" value="<?= $estado ?>"><input type="hidden" name="filtro_estado" value="<?= h($f_estado) ?>">
               <button class="pequeno <?= $estado === 'Aceite' ? '' : 'sec' ?>"><?= $txt ?></button></form>
           <?php endforeach;
             if ($r['estado_reserva'] === 'Aceite'): ?>
-            <form method="post" class="inline"><?= csrf_campo() ?>
+            <form method="post" class="inline">
               <input type="hidden" name="acao" value="contrato"><input type="hidden" name="id_reserva" value="<?= $r['id_reserva'] ?>">
               <button class="pequeno">Criar contrato</button></form>
           <?php endif; ?>

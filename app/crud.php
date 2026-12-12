@@ -63,7 +63,6 @@ foreach ($campos as $c => $def) {
 /* POST: guardar ou apagar                                             */
 /* ------------------------------------------------------------------ */
 if (e_post()) {
-    csrf_verificar();
     $chave = ler_chave($pk);
     try {
         if ($acao === 'apagar' && $chave) {
@@ -127,7 +126,7 @@ if ($acao === 'form') {
     ?>
     <p><a href="<?= h($url) ?>">← voltar à listagem</a></p>
     <form method="post" action="<?= h($url) ?>&a=guardar" class="form">
-      <?= csrf_campo() ?>
+      
       <?php if ($chave): foreach ($chave as $c => $v): ?>
         <input type="hidden" name="k[<?= h($c) ?>]" value="<?= h($v) ?>">
       <?php endforeach; endif; ?>
@@ -212,7 +211,7 @@ cabecalho($meta['titulo'], 'tabelas.php');
       <td class="acoes-linha">
         <a href="<?= h($url) ?>&a=form&<?= link_chave($r, $pk) ?>">Editar</a>
         <form method="post" action="<?= h($url) ?>&a=apagar" class="inline" data-confirmar="Apagar este registo?">
-          <?= csrf_campo() ?>
+          
           <?php foreach ($pk as $c): ?><input type="hidden" name="k[<?= h($c) ?>]" value="<?= h($r[$c]) ?>"><?php endforeach; ?>
           <button class="link perigo">Apagar</button>
         </form>

@@ -8,7 +8,7 @@ require_once __DIR__ . '/db.php';
 function cabecalho(string $titulo, string $ativo = ''): void
 {
     $menu = [
-        'index.php'        => 'Painel',
+        'index.php'        => 'Início',
         'imoveis.php'      => 'Imóveis',
         'reservas.php'     => 'Reservas',
         'contratos.php'    => 'Contratos',

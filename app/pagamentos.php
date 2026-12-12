@@ -1,24 +1,16 @@
 <?php
 /**
- * Pagamentos: registo de recebimentos com imputação automática (FIFO,
- * procedimento sp_registar_pagamento) ou manual, e listagem.
+ * Pagamentos: registo de recebimentos e listagem. A distribuição do
+ * pagamento pelas obrigações faz-se em pagamento.php.
  */
 require_once __DIR__ . '/inc/layout.php';
 
 if (e_post()) {
-    csrf_verificar();
     try {
-        $inq = int_param('id_inquilino');
-        if (param('automatico')) {
-            $idp = chamar_out('sp_registar_pagamento', [$inq, param('data_pagamento'), param('valor'), param('metodo')]);
-            $imp = valor('SELECT valor_imputado FROM v_pagamentos WHERE id_pagamento = ?', [$idp]);
-            flash('ok', "Pagamento #$idp registado; " . eur($imp) . ' imputados às obrigações mais antigas.');
-        } else {
-            q('INSERT INTO pagamento (id_inquilino, data_pagamento, valor, metodo) VALUES (?, ?, ?, ?)',
-              [$inq, param('data_pagamento'), param('valor'), param('metodo')]);
-            $idp = db()->lastInsertId();
-            flash('ok', "Pagamento #$idp registado. Indique agora as obrigações a que se destina.");
-        }
+        q('INSERT INTO pagamento (id_inquilino, data_pagamento, valor, metodo) VALUES (?, ?, ?, ?)',
+          [int_param('id_inquilino'), param('data_pagamento'), param('valor'), param('metodo')]);
+        $idp = db()->lastInsertId();
+        flash('ok', "Pagamento #$idp registado. Indique agora as obrigações a que se destina.");
         redirecionar('pagamento.php?id=' . $idp);
     } catch (PDOException $e) {
         flash('erro', erro_bd($e));
@@ -49,13 +41,11 @@ cabecalho('Pagamentos', 'pagamentos.php');
   <div class="painel">
     <h2>Registar pagamento</h2>
     <form method="post" class="form" style="border:none;padding:0;grid-template-columns:1fr 1fr">
-      <?= csrf_campo() ?>
+      
       <label>Inquilino *<select name="id_inquilino" required onchange="location='pagamentos.php?inquilino='+this.value"><?= opcoes($inquilinos, $f_inquilino, true, '— escolher —') ?></select></label>
       <label>Data *<input type="date" name="data_pagamento" value="<?= date('Y-m-d') ?>" required></label>
       <label>Valor (€) *<input type="number" step="0.01" min="0.01" name="valor" required></label>
       <label>Método *<select name="metodo"><?= opcoes(kv(METODOS), 'Transferência', false) ?></select></label>
-      <label class="largo"><span><input type="checkbox" name="automatico" value="1" checked>
-        Imputar automaticamente às obrigações em dívida mais antigas</span></label>
       <div class="acoes"><button>Registar</button></div>
     </form>
   </div>

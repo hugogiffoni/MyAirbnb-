@@ -9,7 +9,6 @@ $id = int_param('id');
 $aqui = 'contrato.php?id=' . $id;
 
 if (e_post() && $id) {
-    csrf_verificar();
     try {
         switch (param('acao')) {
             case 'interveniente':
@@ -86,7 +85,7 @@ cabecalho('Contrato #' . $id, 'contratos.php');
       <dt>Totais</dt><dd>devido <?= eur($tot['devido']) ?> · pago <?= eur($tot['pago']) ?> · por pagar <b><?= eur($tot['divida']) ?></b></dd>
     </dl>
     <h2>Mudar estado</h2>
-    <form method="post" class="filtros"><?= csrf_campo() ?><input type="hidden" name="acao" value="estado">
+    <form method="post" class="filtros"><input type="hidden" name="acao" value="estado">
       <select name="estado"><?= opcoes(kv(ESTADOS_CONTRATO), $c['estado_contrato'], false) ?></select>
       <button class="sec">Guardar estado</button>
     </form>
@@ -98,12 +97,12 @@ cabecalho('Contrato #' . $id, 'contratos.php');
       <?php foreach ($intervenientes as $q): ?>
       <tr><td><?= badge($q['papel']) ?></td><td><a href="inquilino.php?id=<?= $q['id_inquilino'] ?>"><?= h($q['nome']) ?></a><br><small><?= h($q['nif']) ?> · <?= h($q['email']) ?></small></td>
           <td><?php if ($q['papel'] !== 'Titular'): ?>
-            <form method="post" class="inline" data-confirmar="Remover este interveniente?"><?= csrf_campo() ?>
+            <form method="post" class="inline" data-confirmar="Remover este interveniente?">
               <input type="hidden" name="acao" value="remover_interveniente"><input type="hidden" name="id_inquilino" value="<?= $q['id_inquilino'] ?>">
               <button class="link perigo">remover</button></form><?php endif; ?></td></tr>
       <?php endforeach; ?>
     </table>
-    <form method="post" class="filtros"><?= csrf_campo() ?><input type="hidden" name="acao" value="interveniente">
+    <form method="post" class="filtros"><input type="hidden" name="acao" value="interveniente">
       <label>Inquilino<select name="id_inquilino" required><?= opcoes($outros, null, true, '— escolher —') ?></select></label>
       <label>Papel<select name="papel"><?= opcoes(kv(['Ocupante', 'Titular']), 'Ocupante', false) ?></select></label>
       <button class="pequeno">Adicionar</button>
@@ -119,7 +118,7 @@ cabecalho('Contrato #' . $id, 'contratos.php');
     </table>
     <?php else: ?><p class="sub">Ainda não foi renovado.</p><?php endif; ?>
     <?php if ($c['estado_contrato'] !== 'Cancelado'): ?>
-    <form method="post" class="filtros"><?= csrf_campo() ?><input type="hidden" name="acao" value="renovar">
+    <form method="post" class="filtros"><input type="hidden" name="acao" value="renovar">
       <label>Novo período a partir de<input value="<?= data_pt($c['data_fim_atual']) ?>" disabled style="width:120px"></label>
       <label>Até *<input type="date" name="data_fim" required min="<?= h($c['data_fim_atual']) ?>"
              value="<?= h(date('Y-m-d', strtotime($c['data_fim_atual'] . ' +1 year'))) ?>"></label>
@@ -131,7 +130,7 @@ cabecalho('Contrato #' . $id, 'contratos.php');
 </div>
 
 <h2>Obrigações</h2>
-<form method="post" class="filtros"><?= csrf_campo() ?><input type="hidden" name="acao" value="obrigacao">
+<form method="post" class="filtros"><input type="hidden" name="acao" value="obrigacao">
   <label>Tipo<select name="tipo"><?= opcoes(kv(TIPOS_OBRIGACAO), 'Outro', false) ?></select></label>
   <label>Vencimento<input type="date" name="data_vencimento" required></label>
   <label>Valor (€)<input type="number" step="0.01" min="0.01" name="valor_devido" required></label>

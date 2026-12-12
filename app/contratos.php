@@ -4,8 +4,6 @@
  */
 require_once __DIR__ . '/inc/layout.php';
 
-q('CALL sp_atualizar_estados()');
-
 $f_estado    = param('estado');
 $f_inquilino = int_param('inquilino');
 $f_imovel    = int_param('imovel');

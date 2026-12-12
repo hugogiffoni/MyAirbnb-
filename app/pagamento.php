@@ -9,7 +9,6 @@ $id = int_param('id');
 $aqui = 'pagamento.php?id=' . $id;
 
 if (e_post() && $id) {
-    csrf_verificar();
     try {
         if (param('acao') === 'imputar') {
             q('INSERT INTO imputacao_pagamento (id_pagamento, id_obrigacao, valor_imputado) VALUES (?, ?, ?)',
@@ -62,7 +61,7 @@ cabecalho('Pagamento #' . $id, 'pagamentos.php');
     <?php if ($pg['por_imputar'] <= 0): ?><p class="sub">Este pagamento já está totalmente imputado.</p>
     <?php elseif (!$opcoes_obr): ?><p class="sub">O inquilino não tem obrigações em dívida.</p>
     <?php else: ?>
-    <form method="post" class="form" style="border:none;padding:0;grid-template-columns:1fr"><?= csrf_campo() ?>
+    <form method="post" class="form" style="border:none;padding:0;grid-template-columns:1fr">
       <input type="hidden" name="acao" value="imputar">
       <label>Obrigação<select name="id_obrigacao" required><?= opcoes($opcoes_obr, null, false) ?></select></label>
       <label>Valor a imputar (€)<input type="number" step="0.01" min="0.01" name="valor_imputado" value="<?= h($pg['por_imputar']) ?>" required></label>
@@ -80,7 +79,7 @@ cabecalho('Pagamento #' . $id, 'pagamentos.php');
   <tr><td>#<?= $ip['id_obrigacao'] ?></td><td><a href="contrato.php?id=<?= $ip['id_contrato'] ?>">#<?= $ip['id_contrato'] ?></a></td>
       <td><?= h($ip['tipo']) ?></td><td><?= data_pt($ip['data_vencimento']) ?></td>
       <td class="num"><?= eur($ip['valor_devido']) ?></td><td class="num"><?= eur($ip['valor_imputado']) ?></td>
-      <td><form method="post" class="inline" data-confirmar="Remover esta imputação?"><?= csrf_campo() ?>
+      <td><form method="post" class="inline" data-confirmar="Remover esta imputação?">
           <input type="hidden" name="acao" value="remover"><input type="hidden" name="id_obrigacao" value="<?= $ip['id_obrigacao'] ?>">
           <button class="link perigo">remover</button></form></td></tr>
   <?php endforeach; ?>
