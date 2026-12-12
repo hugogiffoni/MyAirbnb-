@@ -96,6 +96,11 @@ function lista_ids(string $sql): array
     return $r;
 }
 
+/* Listas de pessoas para os selects: identificadas pelo NIF (único),
+   com o nome entre parênteses, porque pode haver nomes repetidos. */
+const FK_INQUILINO    = "SELECT id_inquilino AS id, CONCAT(nif, ' (', nome, ')') AS txt FROM inquilino ORDER BY nif";
+const FK_PROPRIETARIO = "SELECT id_proprietario AS id, CONCAT(nif, ' (', nome, ')') AS txt FROM proprietario ORDER BY nif";
+
 const TIPOLOGIAS      = ['T0', 'T1', 'T2', 'T3', 'T4', 'Vivenda'];
 const ESTADOS_IMOVEL  = ['Disponível', 'Em manutenção', 'Inativo'];
 const ESTADOS_RESERVA = ['Pendente', 'Aceite', 'Rejeitada', 'Cancelada'];

@@ -50,7 +50,7 @@ $reservas = linhas('SELECT * FROM v_reservas' . ($where ? ' WHERE ' . implode(' 
 
 $imoveis    = linhas("SELECT id_imovel, CONCAT('#', id_imovel, ' ', titulo, ' (', tipologia, ', ', localidade, ')') AS txt, preco_anunciado, estado
                         FROM imovel ORDER BY id_imovel");
-$inquilinos = lista_ids('SELECT id_inquilino AS id, nome AS txt FROM inquilino ORDER BY nome');
+$inquilinos = lista_ids(FK_INQUILINO);
 $lista_imoveis = array_column($imoveis, 'txt', 'id_imovel');
 
 cabecalho('Reservas', 'reservas.php');

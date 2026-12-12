@@ -22,7 +22,7 @@ $contratos = linhas('SELECT vc.*,
                        FROM v_contratos vc' . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
                   . ' ORDER BY vc.data_inicio DESC', $p);
 
-$inquilinos = lista_ids('SELECT id_inquilino AS id, nome AS txt FROM inquilino ORDER BY nome');
+$inquilinos = lista_ids(FK_INQUILINO);
 $imoveis    = lista_ids("SELECT id_imovel AS id, CONCAT('#', id_imovel, ' ', titulo) AS txt FROM imovel ORDER BY id_imovel");
 $contagem   = array_column(linhas('SELECT estado_contrato, COUNT(*) AS n FROM contrato GROUP BY estado_contrato'), 'n', 'estado_contrato');
 

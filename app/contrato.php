@@ -65,9 +65,9 @@ foreach ($obrigacoes as $o) {
     $tot['pago']   += $o['valor_pago'];
     $tot['divida'] += $o['valor_em_divida'];
 }
-$outros = lista_ids('SELECT id_inquilino AS id, nome AS txt FROM inquilino
-                      WHERE id_inquilino NOT IN (SELECT id_inquilino FROM contrato_inquilino WHERE id_contrato = ' . (int)$id . ')
-                      ORDER BY nome');
+$outros = lista_ids("SELECT id_inquilino AS id, CONCAT(nif, ' (', nome, ')') AS txt FROM inquilino
+                      WHERE id_inquilino NOT IN (SELECT id_inquilino FROM contrato_inquilino WHERE id_contrato = " . (int)$id . ')
+                      ORDER BY nif');
 
 cabecalho('Contrato #' . $id, 'contratos.php');
 ?>

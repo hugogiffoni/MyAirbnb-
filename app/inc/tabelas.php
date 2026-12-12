@@ -9,18 +9,16 @@
  * enum (opcoes), fk (ref = SQL que devolve id/txt), textarea.
  */
 
-const FK_PROPRIETARIO = "SELECT id_proprietario AS id, CONCAT(nome, ' (', nif, ')') AS txt FROM proprietario ORDER BY nome";
-const FK_INQUILINO    = "SELECT id_inquilino AS id, CONCAT(nome, ' (', nif, ')') AS txt FROM inquilino ORDER BY nome";
 const FK_IMOVEL       = "SELECT id_imovel AS id, CONCAT('#', id_imovel, ' ', titulo) AS txt FROM imovel ORDER BY id_imovel";
 const FK_COMODIDADE   = "SELECT id_comodidade AS id, designacao AS txt FROM comodidade ORDER BY designacao";
-const FK_RESERVA      = "SELECT r.id_reserva AS id, CONCAT('#', r.id_reserva, ' ', i.titulo, ' — ', q.nome, ' (', r.estado_reserva, ')') AS txt
+const FK_RESERVA      = "SELECT r.id_reserva AS id, CONCAT('#', r.id_reserva, ' ', i.titulo, ' — ', q.nif, ' (', q.nome, ') — ', r.estado_reserva) AS txt
                            FROM reserva r JOIN imovel i ON i.id_imovel = r.id_imovel JOIN inquilino q ON q.id_inquilino = r.id_inquilino
                           ORDER BY r.id_reserva";
-const FK_CONTRATO     = "SELECT id_contrato AS id, CONCAT('Contrato #', id_contrato, ' — ', imovel, ' — ', COALESCE(titular, '?')) AS txt
-                           FROM v_contratos ORDER BY id_contrato";
+const FK_CONTRATO     = "SELECT vc.id_contrato AS id, CONCAT('Contrato #', vc.id_contrato, ' — ', vc.imovel, ' — ', COALESCE(CONCAT(q.nif, ' (', q.nome, ')'), '?')) AS txt
+                           FROM v_contratos vc LEFT JOIN inquilino q ON q.id_inquilino = vc.id_titular ORDER BY vc.id_contrato";
 const FK_OBRIGACAO    = "SELECT id_obrigacao AS id, CONCAT('#', id_obrigacao, ' C', id_contrato, ' ', tipo, ' ', DATE_FORMAT(data_vencimento, '%d/%m/%Y'), ' (', valor_devido, ' €)') AS txt
                            FROM obrigacao ORDER BY id_contrato, data_vencimento";
-const FK_PAGAMENTO    = "SELECT p.id_pagamento AS id, CONCAT('#', p.id_pagamento, ' ', q.nome, ' ', DATE_FORMAT(p.data_pagamento, '%d/%m/%Y'), ' (', p.valor, ' €)') AS txt
+const FK_PAGAMENTO    = "SELECT p.id_pagamento AS id, CONCAT('#', p.id_pagamento, ' ', q.nif, ' (', q.nome, ') ', DATE_FORMAT(p.data_pagamento, '%d/%m/%Y'), ' (', p.valor, ' €)') AS txt
                            FROM pagamento p JOIN inquilino q ON q.id_inquilino = p.id_inquilino ORDER BY p.id_pagamento DESC";
 
 function tabelas(): array

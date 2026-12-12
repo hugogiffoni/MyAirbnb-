@@ -43,8 +43,8 @@ foreach ($f['comodidades'] as $idc) {
 $sql = 'SELECT i.* FROM v_imoveis i' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY i.id_imovel';
 $imoveis = linhas($sql, $p);
 
-$proprietarios = lista_ids('SELECT id_proprietario AS id, nome AS txt FROM proprietario ORDER BY nome');
-$inquilinos    = lista_ids('SELECT id_inquilino AS id, nome AS txt FROM inquilino ORDER BY nome');
+$proprietarios = lista_ids(FK_PROPRIETARIO);
+$inquilinos    = lista_ids(FK_INQUILINO);
 $localidades   = kv(array_column(linhas('SELECT DISTINCT localidade FROM imovel ORDER BY localidade'), 'localidade'));
 $comodidades   = lista_ids('SELECT id_comodidade AS id, designacao AS txt FROM comodidade ORDER BY designacao');
 

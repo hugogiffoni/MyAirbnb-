@@ -28,7 +28,7 @@ $pagamentos = linhas('SELECT * FROM v_pagamentos' . ($where ? ' WHERE ' . implod
                    . ' ORDER BY data_pagamento DESC, id_pagamento DESC', $p);
 $total = array_sum(array_column($pagamentos, 'valor'));
 
-$inquilinos = lista_ids('SELECT id_inquilino AS id, nome AS txt FROM inquilino ORDER BY nome');
+$inquilinos = lista_ids(FK_INQUILINO);
 $em_divida = $f_inquilino ? linhas(
     "SELECT vo.*, vc.imovel FROM v_obrigacoes vo
        JOIN contrato_inquilino ci ON ci.id_contrato = vo.id_contrato AND ci.id_inquilino = ?
